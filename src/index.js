@@ -312,6 +312,25 @@ export default {
         html = html.replace(/<head([^>]*)>/i, '<head$1>' + lock);
       }
       html = html.replace(/i18n(-dict)?\.js\?v=[^"']*/g, 'i18n$1.js?v=20261209c');
+      /* V87: 中文工具区加强防翻译。用户 Chrome 仍把动态工具标签翻成英文，
+       * 给工具区容器加 notranslate 类与 translate=no，并注入观察脚本，
+       * 动态插入的节点也逐个打上 notranslate/translate=no。 */
+      if (pathname.startsWith('/zh/tools/')) {
+        html = html.replace(/<section class="tool-page">/i,
+          '<section class="tool-page notranslate" translate="no">');
+        if (!html.includes('ps-notranslate')) {
+          const guard = '<script id="ps-notranslate">(function(){'
+            + 'function mark(el){if(el.nodeType!==1)return;el.classList.add("notranslate");'
+            + 'el.setAttribute("translate","no");'
+            + 'el.querySelectorAll("*").forEach(function(n){n.classList.add("notranslate");n.setAttribute("translate","no")})}'
+            + 'function init(){var t=document.querySelector(".tool-page");if(!t)return;mark(t);'
+            + 'new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(mark)})})'
+            + '.observe(t,{childList:true,subtree:true})}'
+            + 'if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();'
+            + '})();</' + 'script>';
+          html = html.replace(/<\/body>/i, guard + '</body>');
+        }
+      }
       if (!html.includes('google-adsense-account')) {
         html = html.replace(/<head([^>]*)>/i,
           '<head$1><meta content="ca-pub-8915931557404979" name="google-adsense-account"/>');
