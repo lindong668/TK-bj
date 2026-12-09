@@ -4,7 +4,10 @@
  * this file only serves dynamic strings and keeps the language event alive. */
 (function () {
   'use strict';
-  var LANG = document.documentElement.getAttribute('data-lang') === 'zh' ? 'zh' : 'en';
+  /* V86: URL 路径语言优先于本地存储偏好。/zh/ 必须中文、其余英文，
+   * 旧的 ps_lang 偏好不得把页面改回另一种语言，并同步覆盖为路径语言。 */
+  var LANG = /^\/zh(\/|$)/.test(location.pathname) ? 'zh' : 'en';
+  try { localStorage.setItem('ps_lang', LANG); } catch (e) {}
 
   function dict(l) { return (window.PS_I18N && window.PS_I18N[l]) || {}; }
   function t(k) {

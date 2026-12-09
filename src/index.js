@@ -302,6 +302,16 @@ export default {
           html = html.replace(/<head([^>]*)>/i, '<head$1><meta name="google" content="notranslate"/>');
         }
       }
+      /* V86: 路径语言优先。head 最前面注入锁定脚本，在任何工具脚本运行前
+       * 按 URL 路径定语言并覆盖旧 ps_lang 偏好，防中文页被旧偏好改回英文。 */
+      if (!html.includes('ps-lang-lock')) {
+        const lock = '<script id="ps-lang-lock">(function(){var z=/^\\/zh(\\/|$)/.test(location.pathname);'
+          + 'var h=document.documentElement;h.setAttribute("data-lang",z?"zh":"en");'
+          + 'h.setAttribute("lang",z?"zh-CN":"en");h.setAttribute("translate","no");'
+          + 'try{localStorage.setItem("ps_lang",z?"zh":"en")}catch(e){}})();</' + 'script>';
+        html = html.replace(/<head([^>]*)>/i, '<head$1>' + lock);
+      }
+      html = html.replace(/i18n(-dict)?\.js\?v=[^"']*/g, 'i18n$1.js?v=20261209c');
       if (!html.includes('google-adsense-account')) {
         html = html.replace(/<head([^>]*)>/i,
           '<head$1><meta content="ca-pub-8915931557404979" name="google-adsense-account"/>');
