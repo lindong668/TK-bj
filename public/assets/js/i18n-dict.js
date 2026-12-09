@@ -36,7 +36,7 @@ window.PS_I18N = {
   "k0034": "How to opt out of personalised ads: ",
   "k0035": "Google Ads Settings",
   "k0036": "How third parties use data: ",
-  "k0037": "You have the right to access, correct and delete your personal data, and to withdraw cookie consent at any time. For privacy questions, email yokok8@outlook.com",
+  "k0037": "You have the right to access, correct and delete your personal data, and to withdraw cookie consent at any time. For privacy questions, email akk@dds.lxi.be",
   "k0038": "By using this site you agree to this privacy policy.",
   "k0039": "Effective date: 19 October 2026",
   "k0040": "← Back to home",
