@@ -1,5 +1,5 @@
 /**
- * PicCalc 静态资源服务（V70.9 · 重定向合体归一）
+ * PicCalc 静态资源服务（V79 · AdSense 整改第一批；原 V70.9 · 重定向合体归一）
  * 负责把 /public 下的文件吐出去，补机器文件响应头、404 noindex 兜底。
  *
  * ★ V70.9-r3（本轮，拆包复验 410 条入口后补的 5 个真 404）：
@@ -273,6 +273,28 @@ export default {
             'X-Content-Type-Options': 'nosniff'
         } }
       );
+    }
+
+    /* V79 AdSense 整改第一批：统一注入审核标记与姐妹站互链。
+     * 只处理 200 HTML；已有标记/链接不重复；不新增广告脚本或广告位。 */
+    const ct = res.headers.get('content-type') || '';
+    if (request.method === 'GET' && res.status === 200 && ct.includes('text/html')
+        && pathname !== '/build-check' && !pathname.startsWith('/google')) {
+      let html = await res.text();
+      if (!html.includes('google-adsense-account')) {
+        html = html.replace(/<head([^>]*)>/i,
+          '<head$1><meta content="ca-pub-8915931557404979" name="google-adsense-account"/>');
+      }
+      if (html.includes('<footer') && !html.includes('hub.piccalc.com')) {
+        const zh = pathname.startsWith('/zh');
+        const sister = zh
+          ? '<p style="margin-bottom:6px;">姐妹站：<a href="https://hub.piccalc.com/zh/" style="color:#818cf8;">Doviren 工具站</a>（PicCalc 同一团队维护的通用工具、IP 与 DNS 查询站）</p>'
+          : '<p style="margin-bottom:6px;">Sister site: <a href="https://hub.piccalc.com/" style="color:#818cf8;">Doviren tools</a> — general utilities, IP and DNS lookup by the PicCalc team.</p>';
+        html = html.replace(/<\/footer>/i, sister + '</footer>');
+      }
+      const h = new Headers(res.headers);
+      h.delete('content-length'); h.delete('content-encoding');
+      return new Response(html, { status: res.status, headers: h });
     }
 
     return res;

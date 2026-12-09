@@ -1,3 +1,11 @@
+# PicCalc — V79 AdSense 整改第一批（2026-12-09）
+
+- Worker 统一注入 AdSense 审核标记（全站 200 HTML 每页恰好一份，不新增广告脚本/广告位）与页脚姐妹站 Doviren 互链（中英对应）。
+- About 中英增加姐妹站与联系邮箱用途说明。
+- glossary 页已有指南/工具内链，本批不凑字数扩写，列入下一批逐页扩写。
+
+---
+
 # PicCalc — V78 FULL PACKAGE (brand sync + pre-review full-site audit)
 
 BUILD_ID: V78-PICCALC-FINAL-AUDIT   |   2026-11-21   |   baseline: TRAE main-2
