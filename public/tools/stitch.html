@@ -28,7 +28,7 @@
 
 <meta content="Merge Images Online - Vertical, Horizontal or Grid | PicCalc" name="twitter:title"/>
 <meta content="Combine multiple images vertically, horizontally or into a grid. Adjust spacing, background colour and alignment." name="twitter:description"/>
-<link href="/assets/css/style.css?v=20261111g" rel="stylesheet"/>
+<link href="/assets/css/style.css?v=20261209a" rel="stylesheet"/>
 <style>.content-section{padding:48px 0;background:transparent;border-top:1px solid var(--border)}
 .content-section .container{max-width:860px}
 .content-block{margin-bottom:40px}
@@ -400,7 +400,8 @@ function renderThumbs(){
     bar.appendChild(no);bar.appendChild(up);bar.appendChild(dn);bar.appendChild(rm);
     d.appendChild(img);d.appendChild(bar);thumbs.appendChild(d);});
   var hint=document.getElementById('stitchOrderHint');
-  if(hint)hint.textContent=(window.PSLang&&PSLang.get()==='zh')
+  thumbs.style.display=imgs.length?'':'none';
+  if(hint)hint.textContent=!imgs.length?'':(window.PSLang&&PSLang.get()==='zh')
     ? ('Total: '+imgs.length+' images. Long strip: image 1 → '+imgs.length+' images stitched top to bottom; grid: image 1 → '+imgs.length+' images placed left to right, top to bottom. Use ↑ ↓ or drag the cards to reorder.')
     : (imgs.length+' images. Long strip stacks image 1 → '+imgs.length+' top to bottom; grid fills cells left-to-right, top-to-bottom. Use ↑ ↓ or drag cards to reorder.');
   controls.classList.toggle('active',imgs.length>0);}

@@ -1685,3 +1685,11 @@ pre>code{white-space:pre}
 
 /* V81 窄屏表格防溢出：spec-table 等表格在手机上横向滚动而非撑宽页面 */
 @media(max-width:760px){table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+
+/* V84: related tool cards + footer centering */
+.footer-bottom p{text-align:center;margin-left:auto;margin-right:auto}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.related-card{display:flex;flex-direction:column;gap:4px;padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--bg-card);text-decoration:none}
+.related-card .ricon{font-size:1.25rem;line-height:1.2}
+.related-card .rname{display:block;font-weight:600;color:var(--text-primary);line-height:1.35}
+.related-card .rdesc{display:block;font-size:.85rem;color:var(--text-secondary);line-height:1.45}

@@ -28,7 +28,7 @@
 
 <meta content="图片拼接 — 竖向、横向或九宫格 | PicCalc" name="twitter:title"/>
 <meta content="把多张图竖向、横向或按网格拼接，可自己拖动排序，并调整间距、背景色与对齐方式。" name="twitter:description"/>
-<link href="/assets/css/style.css?v=20261111g" rel="stylesheet"/>
+<link href="/assets/css/style.css?v=20261209a" rel="stylesheet"/>
 <style>.content-section{padding:48px 0;background:transparent;border-top:1px solid var(--border)}
 .content-section .container{max-width:860px}
 .content-block{margin-bottom:40px}
@@ -155,7 +155,7 @@
 <h2 id="qs-stitch">图片拼接的三步操作</h2>
 <p class="qs-sub">下面这张图是在本工具里用真实文件、真实参数截的，不是示意图。</p>
 </div>
-<ol class="qs-steps"><li><strong>上传多张图片</strong><span>一次选中多个文件，页面先列出顺序。</span></li><li><strong>调整顺序与间距</strong><span>用箭头重新排序；本图把 A 叠在 B 上方，间距 8 px。</span></li><li><strong>拼接并下载</strong><span>点“Merge”，竖版结果尺寸为 1200 × 1608。</span></li></ol>
+<ol class="qs-steps"><li><strong>上传多张图片</strong><span>一次选中多个文件，页面先列出顺序。</span></li><li><strong>调整顺序与间距</strong><span>用箭头重新排序；本图把 A 叠在 B 上方，间距 8 px。</span></li><li><strong>拼接并下载</strong><span>点“开始拼接”，竖版结果尺寸为 1200 × 1608。</span></li></ol>
 <figure class="tool-shot">
 <img src="/assets/img/tools/stitch-result.png" alt="拼接结果：测试图 A 叠在测试图 B 上方，中间留 8 像素间距。" width="1200" height="800" loading="lazy" decoding="async"/>
 <figcaption><strong>实拍:</strong> <strong>输入：</strong>specimen-a-1200x800.png 与 specimen-b-1200x800.png（均为 1200 × 800）。<strong>参数：</strong>竖版拼接，间距 8 px。<strong>输出：</strong>PNG，1200 × 1608。</figcaption>
@@ -294,7 +294,7 @@ html[data-lang="en"] [data-lang-block="zh"]{display:none!important}
 html[data-lang="zh"] [data-lang-block="en"]{display:none!important}
 </style>
 <div class="footer-bottom">
-<p style="margin-bottom:6px;">Contact: <a href="mailto:akk@dds.lxi.be" style="color:#818cf8;">akk@dds.lxi.be</a></p>
+<p style="margin-bottom:6px;">联系邮箱：<a href="mailto:akk@dds.lxi.be" style="color:#818cf8;">akk@dds.lxi.be</a></p>
 <p>© 2026 PicCalc. 保留所有权利。</p>
 </div>
 </div>
@@ -343,7 +343,8 @@ function renderThumbs(){
     bar.appendChild(no);bar.appendChild(up);bar.appendChild(dn);bar.appendChild(rm);
     d.appendChild(img);d.appendChild(bar);thumbs.appendChild(d);});
   var hint=document.getElementById('stitchOrderHint');
-  if(hint)hint.textContent=(window.PSLang&&PSLang.get()==='zh')
+  thumbs.style.display=imgs.length?'':'none';
+  if(hint)hint.textContent=!imgs.length?'':(window.PSLang&&PSLang.get()==='zh')
     ? ('共 '+imgs.length+' 张。长图按第 1 → '+imgs.length+' 张从上到下拼接；九宫格按第 1 → '+imgs.length+' 张从左到右、从上到下填格。用 ↑ ↓ 或直接拖动卡片改顺序。')
     : (imgs.length+' images. Long strip stacks image 1 → '+imgs.length+' top to bottom; grid fills cells left-to-right, top-to-bottom. Use ↑ ↓ or drag cards to reorder.');
   controls.classList.toggle('active',imgs.length>0);}
@@ -385,8 +386,8 @@ function process(list){
 })();
 </script>
 <script src="/zh/assets/js/main.js?v=20261111g"></script>
-<script src="/zh/assets/js/i18n-dict.js?v=20261108ml"></script>
-<script src="/zh/assets/js/i18n.js?v=20261108ml"></script>
+<script src="/zh/assets/js/i18n-dict.js?v=20261209a"></script>
+<script src="/zh/assets/js/i18n.js?v=20261209a"></script>
 <script src="/zh/assets/js/ux.js?v=20261108ml"></script>
 <script src="/assets/data/search-zh.js" defer></script>
 <script src="/assets/js/search.js" defer></script>

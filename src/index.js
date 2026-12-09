@@ -295,11 +295,11 @@ export default {
         html = html.replace(/<head([^>]*)>/i,
           '<head$1><meta content="ca-pub-8915931557404979" name="google-adsense-account"/>');
       }
-      if (html.includes('<footer') && !html.includes('hub.piccalc.com')) {
+      if (html.includes('<footer') && !html.includes('sister-site-line')) {
         const zh = pathname.startsWith('/zh');
         const sister = zh
-          ? '<p style="margin-bottom:6px;">姐妹站：<a href="https://hub.piccalc.com/zh/" style="color:#818cf8;">Doviren 工具站</a>（PicCalc 同一团队维护的通用工具、IP 与 DNS 查询站）</p>'
-          : '<p style="margin-bottom:6px;">Sister site: <a href="https://hub.piccalc.com/" style="color:#818cf8;">Doviren tools</a> — general utilities, IP and DNS lookup by the PicCalc team.</p>';
+          ? '<p class="sister-site-line" style="text-align:center;margin:0 auto 6px;">姐妹站：<a href="https://hub.piccalc.com/zh/" style="color:#818cf8;">Doviren 工具站</a>（PicCalc 同一团队维护的通用工具、IP 与 DNS 查询站）</p>'
+          : '<p class="sister-site-line" style="text-align:center;margin:0 auto 6px;">Sister site: <a href="https://hub.piccalc.com/" style="color:#818cf8;">Doviren tools</a> — general utilities, IP and DNS lookup by the PicCalc team.</p>';
         /* V82: 注入 footer-bottom 容器内，继承居中/字号/颜色，避免贴左下角 */
         if (html.includes('class="footer-bottom"')) {
           html = html.replace(/(<div class="footer-bottom">)/i, '$1' + sister);
