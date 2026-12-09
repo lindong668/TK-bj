@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>色域与 sRGB是什么 | PicCalc</title>
-<meta content="同一张图为什么在两块屏幕上不一样，以及网页为什么默认 sRGB。 中英双语词条，附本站工具与延伸阅读。" name="description"/>
+<title>色域、sRGB、P3 与 ICC 配置文件区别 | PicCalc</title>
+<meta content="同一张图为什么在这台电脑变灰、在那台过饱和：色域是范围、ICC 是标签，指定与转换别搞混，网页、P3、印刷各交什么。" name="description"/>
 <meta content="色域与 sRGB, 图片词典, Colour gamut and sRGB" name="keywords"/>
 <link href="https://piccalc.com/zh/glossary/colour-gamut-srgb" rel="canonical"/>
 <link rel="alternate" hreflang="en" href="https://piccalc.com/glossary/colour-gamut-srgb"/>
@@ -15,8 +15,8 @@
 <meta content="PicCalc" property="og:site_name"/>
 <meta content="zh_CN" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
-<meta content="色域与 sRGB是什么 | PicCalc" property="og:title"/>
-<meta content="同一张图为什么在两块屏幕上不一样，以及网页为什么默认 sRGB。 中英双语词条，附本站工具与延伸阅读。" property="og:description"/>
+<meta content="色域、sRGB、P3 与 ICC 配置文件区别 | PicCalc" property="og:title"/>
+<meta content="同一张图为什么在这台电脑变灰、在那台过饱和：色域是范围、ICC 是标签，指定与转换别搞混，网页、P3、印刷各交什么。" property="og:description"/>
 <meta content="https://piccalc.com/zh/glossary/colour-gamut-srgb" property="og:url"/>
 <meta content="summary_large_image" name="twitter:card"/>
 
@@ -44,7 +44,7 @@
       .lang-toggle:hover { border-color: var(--primary, #6366f1); color: var(--primary, #6366f1); }
     </style>
 
-<meta content="色域与 sRGB是什么 | PicCalc" name="twitter:title"/><meta content="同一张图为什么在两块屏幕上不一样，以及网页为什么默认 sRGB。 中英双语词条，附本站工具与延伸阅读。" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PicCalc","item":"https://piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"参考","item":"https://piccalc.com/zh/reference"},{"@type":"ListItem","position":3,"name":"色域与 sRGB","item":"https://piccalc.com/zh/glossary/colour-gamut-srgb"}]}</script>
+<meta content="色域、sRGB、P3 与 ICC 配置文件区别 | PicCalc" name="twitter:title"/><meta content="同一张图为什么在这台电脑变灰、在那台过饱和：色域是范围、ICC 是标签，指定与转换别搞混，网页、P3、印刷各交什么。" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PicCalc","item":"https://piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"参考","item":"https://piccalc.com/zh/reference"},{"@type":"ListItem","position":3,"name":"色域与 sRGB","item":"https://piccalc.com/zh/glossary/colour-gamut-srgb"}]}</script>
 </head>
 <body>
 <header class="header">
@@ -69,12 +69,19 @@
 <div class="container">
 <div style="max-width:900px;margin:0 auto;">
 <div class="guide-top"><a class="guide-back" href="/zh/">← 返回首页</a><span class="guide-crumb"><a href="/zh/" style="color:var(--text-muted);">首页</a><span>› <a href="/zh/reference" style="color:var(--text-muted);">参考</a> › 色域与 sRGB</span></span></div>
-<h1>色域与 sRGB</h1>
-<div class="guide-lead">同一张图为什么在两块屏幕上不一样，以及网页为什么默认 sRGB。</div>
-<p class="gloss-def">同一张图为什么在两块屏幕上不一样，以及网页为什么默认 sRGB。</p><p><strong>色域</strong>是一台设备或一个色彩空间能表示的颜色范围。sRGB 较窄但通用；Display P3 更宽，能显示更饱和的绿和红。宽色域文件在只认 sRGB 的软件里会过饱和，反过来则会变灰。</p>
+<h1>色域、sRGB 与 ICC 色彩配置</h1>
+<div class="guide-lead">同一张图为什么在这台电脑变灰、在那台过饱和：色域是范围、ICC 是标签，指定与转换别搞混，网页、P3、印刷各交什么。</div>
+<p class="gloss-def">色域是能表示的颜色范围，ICC 配置文件是声明“这组数字属于哪个色域”的标签。</p><p><strong>色域</strong>是一台设备或一个色彩空间能表示的颜色范围。sRGB 较窄但通用；Display P3 更宽，能显示更饱和的绿和红。宽色域文件的标签被忽略、按 sRGB 解读时会变灰变淡；sRGB 的数值在广色域屏幕上不经管理直接显示则会过饱和。</p>
 <p>手机拍的 P3 照片上传网页、设计稿里的荧光色印刷不出来、同一张图在两台笔记本上颜色不同，都是色域与显示能力不匹配。</p>
 <p>本站按 sRGB 处理与导出，适合网页、社交和大多数办公文档。需要印刷或广色域展示时，请在专业软件里完成色彩管理。</p>
-<p class="myth"><strong>常见误解：</strong>色域越宽越好。对网页来说，超出 sRGB 的颜色在很多设备上根本显示不出来。</p><h2>本站相关工具</h2><p><a href="/zh/tools/filter">滤镜</a> · <a href="/zh/tools/adjust">调色增强</a></p><h2>继续阅读</h2><p><a href="/zh/guides/image-formats">图片格式</a> · <a href="/zh/guides/colour-palette-from-photo">照片取色</a></p><h2>相邻词条</h2><p><a href="/zh/glossary/dpi-ppi">DPI 与 PPI</a> · <a href="/zh/glossary/exif-gps">EXIF 与 GPS</a> · <a href="/zh/glossary/icc-profile">ICC 色彩配置</a> · <a href="/zh/glossary/alpha-premultiplied">Alpha 与预乘透明</a></p><p style="margin-top:22px;"><a href="/zh/glossary">← 返回词典索引</a></p>
+<h2>色域是范围，ICC 是标签，别混为一谈</h2>
+<p>色域说的是“能表示哪些颜色”：sRGB 范围小但通用，Display P3、Adobe RGB 更大，印刷的 CMYK 形状又不一样，有些青色印得出、有些饱和的蓝绿印不出。ICC 配置文件则是贴在文件上的标签，声明“这组数字属于哪个色域、该怎么换算成真实颜色”。同样一组 RGB 255,0,0，在 sRGB 和 P3 里是两种不同的红，靠标签区分。</p>
+<p>由此引出最容易踩的坑：<strong>指定（assign）</strong>和<strong>转换（convert）</strong>是两回事。指定是数字不动、只换解释，颜色会当场变样，只适用于标签本来就贴错或缺失的情况；转换是重写数字、尽量保住外观，目标色域装不下的颜色会被裁掉。给 P3 的图直接“加个 sRGB 标签”而不转换，就是指定，图会变色，这不是修色。</p>
+<h2>实际交付时怎么选</h2>
+<p>发网页、朋友圈、公众号、做 PPT，一律 sRGB 最稳：浏览器和绝大多数屏幕都认，没标签的文件默认也按 sRGB 理解。手机拍的 P3 照片自己在广色域屏幕上看可以保留 P3 并嵌入配置，但要上传到不确定认不认标签的平台，先导出一份 sRGB 副本再传（可用<a href="/zh/tools/convert">格式转换</a>），别让平台替你猜。印刷则听印刷厂的：CMYK 不是一个固定色域，取决于机器、油墨和纸张，对方给什么配置文件就转什么，不要自己提前乱转。</p>
+<h2>软件不认标签时会发生什么</h2>
+<p>P3 文件被不认配置的软件按 sRGB 打开，颜色会变灰、变淡——数字本来描述的是鲜艳的 P3 颜色，却被当成同数值的 sRGB 颜色显示。反过来，sRGB 的图在广色域屏幕上不做色彩管理直接显示，红绿会过饱和。文件都没坏，坏的是解释方式；同一张图在两台电脑上颜色不一样，多半就是这个原因。本站工具按 sRGB 处理和导出、不嵌入自定义配置，正是因为网页默认就是 sRGB。</p>
+<p class="myth"><strong>常见误解：</strong>色域越宽越好。对网页来说，超出 sRGB 的颜色在很多设备上根本显示不出来。</p><h2>本站相关工具</h2><p><a href="/zh/tools/filter">滤镜</a> · <a href="/zh/tools/adjust">调色增强</a></p><h2>继续阅读</h2><p><a href="/zh/guides/image-formats">图片格式</a> · <a href="/zh/guides/colour-palette-from-photo">照片取色</a></p><h2>相邻词条</h2><p><a href="/zh/glossary/dpi-ppi">DPI 与 PPI</a> · <a href="/zh/glossary/exif-gps">EXIF 与 GPS</a> · <a href="/zh/glossary/bit-depth">位深</a> · <a href="/zh/glossary/alpha-premultiplied">Alpha 与预乘透明</a></p><p style="margin-top:22px;"><a href="/zh/glossary">← 返回词典索引</a></p>
 </div>
 </div>
 </section>

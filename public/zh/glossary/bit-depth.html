@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>位深是什么 | PicCalc</title>
-<meta content="8 位与 16 位色彩的差别，以及渐变断层是怎么来的。 中英双语词条，附本站工具与延伸阅读。" name="description"/>
+<title>8 位和 16 位色深区别：渐变为什么有色带 | PicCalc</title>
+<meta content="每通道 256 级和 65,536 级差在哪，渐变色带在什么条件下出现，导出前怎么打散它。" name="description"/>
 <meta content="位深, 图片词典, Bit depth" name="keywords"/>
 <link href="https://piccalc.com/zh/glossary/bit-depth" rel="canonical"/>
 <link rel="alternate" hreflang="en" href="https://piccalc.com/glossary/bit-depth"/>
@@ -15,8 +15,8 @@
 <meta content="PicCalc" property="og:site_name"/>
 <meta content="zh_CN" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
-<meta content="位深是什么 | PicCalc" property="og:title"/>
-<meta content="8 位与 16 位色彩的差别，以及渐变断层是怎么来的。 中英双语词条，附本站工具与延伸阅读。" property="og:description"/>
+<meta content="8 位和 16 位色深区别：渐变为什么有色带 | PicCalc" property="og:title"/>
+<meta content="每通道 256 级和 65,536 级差在哪，渐变色带在什么条件下出现，导出前怎么打散它。" property="og:description"/>
 <meta content="https://piccalc.com/zh/glossary/bit-depth" property="og:url"/>
 <meta content="summary_large_image" name="twitter:card"/>
 
@@ -44,7 +44,7 @@
       .lang-toggle:hover { border-color: var(--primary, #6366f1); color: var(--primary, #6366f1); }
     </style>
 
-<meta content="位深是什么 | PicCalc" name="twitter:title"/><meta content="8 位与 16 位色彩的差别，以及渐变断层是怎么来的。 中英双语词条，附本站工具与延伸阅读。" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PicCalc","item":"https://piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"参考","item":"https://piccalc.com/zh/reference"},{"@type":"ListItem","position":3,"name":"位深","item":"https://piccalc.com/zh/glossary/bit-depth"}]}</script>
+<meta content="8 位和 16 位色深区别：渐变为什么有色带 | PicCalc" name="twitter:title"/><meta content="每通道 256 级和 65,536 级差在哪，渐变色带在什么条件下出现，导出前怎么打散它。" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PicCalc","item":"https://piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"参考","item":"https://piccalc.com/zh/reference"},{"@type":"ListItem","position":3,"name":"位深","item":"https://piccalc.com/zh/glossary/bit-depth"}]}</script>
 </head>
 <body>
 <header class="header">
@@ -69,12 +69,16 @@
 <div class="container">
 <div style="max-width:900px;margin:0 auto;">
 <div class="guide-top"><a class="guide-back" href="/zh/">← 返回首页</a><span class="guide-crumb"><a href="/zh/" style="color:var(--text-muted);">首页</a><span>› <a href="/zh/reference" style="color:var(--text-muted);">参考</a> › 位深</span></span></div>
-<h1>位深</h1>
-<div class="guide-lead">8 位与 16 位色彩的差别，以及渐变断层是怎么来的。</div>
+<h1>位深：8 位、10 位与 16 位</h1>
+<div class="guide-lead">每通道 256 级和 65,536 级差在哪，渐变色带在什么条件下出现，导出前怎么打散它。</div>
 <p class="gloss-def">8 位与 16 位色彩的差别，以及渐变断层是怎么来的。</p><p><strong>位深</strong>是每个颜色通道用多少位存储。8 位/通道有 256 级、约 1677 万色；16 位级差细得多，多用于 RAW、扫描与印刷后期。浏览器 canvas 实际按 8 位处理，更宽的位深会被量化。</p>
 <p>天空渐变出现一圈圈色带、黑白照片调色后出现断层、16 位 TIFF 经过网页工具后体积骤降，都是位深被降。</p>
 <p>本站工具按 8 位处理并导出 8 位 PNG/JPG，用于屏幕与社交足够。还要继续做印刷后期的图，请保留原始 16 位文件。</p>
-<p class="myth"><strong>常见误解：</strong>8 位一定不够用。对屏幕输出通常足够，反复有损压缩造成的伤害更大。</p><h2>本站相关工具</h2><p><a href="/zh/tools/adjust">调色增强</a> · <a href="/zh/tools/palette">颜色提取</a></p><h2>继续阅读</h2><p><a href="/zh/guides/adjust-curve-lab">调色实验室</a></p><h2>相邻词条</h2><p><a href="/zh/glossary/dpi-ppi">DPI 与 PPI</a> · <a href="/zh/glossary/exif-gps">EXIF 与 GPS</a> · <a href="/zh/glossary/icc-profile">ICC 色彩配置</a> · <a href="/zh/glossary/alpha-premultiplied">Alpha 与预乘透明</a></p><p style="margin-top:22px;"><a href="/zh/glossary">← 返回词典索引</a></p>
+<h2>先把级数数清楚</h2>
+<p>8 位/通道是 256 级，三通道组合 256³＝16,777,216，约 1677 万色；10 位是 1024 级，组合约 10.7 亿；16 位是 65,536 级。组合数其实最没用，没有屏幕能同时显示十亿种颜色。真正决定观感的是渐变区域里每一步有多大。</p>
+<h2>色带在什么条件下出现</h2>
+<p>假设一片天空从第 180 级渐变到第 190 级，铺满 1000 行像素。8 位下这段只有 11 个不同的值，平均每个值要重复约 1000÷11≈91 行，于是出现一圈圈边界分明的色带。10 位的步数是 4 倍，16 位是 256 倍，台阶细到眼睛分不出来。所以色带最容易出现在三个条件凑齐时：渐变特别平滑、数值范围特别窄、面积特别大。后期把暗部硬拉亮也会加重——本来挤在几个暗级里的细节被摊开，台阶全露出来。导出 8 位图之前（比如<a href="/zh/tools/adjust">调色</a>之后）加一点点噪点或抖动，色带会被打散，这就是为什么带点颗粒的天空反而看着更顺。手机壁纸、启动页背景这类大面积渐变图，尤其要注意。</p>
+<p class="myth"><strong>常见误解：</strong>8 位一定不够用。对屏幕输出通常足够，反复有损压缩造成的伤害更大。</p><h2>本站相关工具</h2><p><a href="/zh/tools/adjust">调色增强</a> · <a href="/zh/tools/palette">颜色提取</a></p><h2>继续阅读</h2><p><a href="/zh/guides/adjust-curve-lab">调色实验室</a></p><h2>相邻词条</h2><p><a href="/zh/glossary/dpi-ppi">DPI 与 PPI</a> · <a href="/zh/glossary/exif-gps">EXIF 与 GPS</a> · <a href="/zh/glossary/colour-gamut-srgb">色域、sRGB 与 ICC</a> · <a href="/zh/glossary/alpha-premultiplied">Alpha 与预乘透明</a></p><p style="margin-top:22px;"><a href="/zh/glossary">← 返回词典索引</a></p>
 </div>
 </div>
 </section>

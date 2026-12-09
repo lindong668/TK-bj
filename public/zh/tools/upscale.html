@@ -13,7 +13,7 @@
 <meta content="https://piccalc.com/og-v2.png" name="twitter:image"/>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>图片放大 — Lanczos3 高质量插值</title>
+<title>图片放大 2–4 倍 — Lanczos3 插值</title>
 <meta content="用 Lanczos3 插值把图片放大 2～4 倍，边缘比普通拉伸更清晰，无需上传。" name="description"/>
 <meta content="图片放大, 无损放大, Lanczos3, 提高分辨率" name="keywords"/>
 <link href="https://piccalc.com/zh/tools/upscale" rel="canonical"/>
@@ -22,11 +22,11 @@
 <meta content="PicCalc" property="og:site_name"/>
 <meta content="zh_CN" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
-<meta content="图片放大 — Lanczos3 高质量插值 | PicCalc" property="og:title"/>
+<meta content="图片放大 2–4 倍 — Lanczos3 插值 | PicCalc" property="og:title"/>
 <meta content="用 Lanczos3 插值把图片放大 2～4 倍，边缘比普通拉伸更清晰，无需上传。" property="og:description"/>
 <meta content="https://piccalc.com/zh/tools/upscale" property="og:url"/>
 
-<meta content="图片放大 — Lanczos3 高质量插值 | PicCalc" name="twitter:title"/>
+<meta content="图片放大 2–4 倍 — Lanczos3 插值 | PicCalc" name="twitter:title"/>
 <meta content="用 Lanczos3 插值把图片放大 2～4 倍，边缘比普通拉伸更清晰，无需上传。" name="twitter:description"/>
 <link href="/assets/css/style.css?v=20261111g" rel="stylesheet"/>
 <style>.content-section{padding:48px 0;background:transparent;border-top:1px solid var(--border)}
@@ -207,6 +207,16 @@
 <div class="content-block">
 <h2>关于图片放大的常见问题</h2>
 <div class="faq-item"><h3>放大后能变清晰吗？</h3><p>会比普通拉伸更清晰锐利，但不能真正还原细节。插值只是让像素过渡更自然，无法凭空生成原始场景丢失的信息。</p></div><div class="faq-item"><h3>为什么 4 倍很慢？</h3><p>Lanczos3 每个输出像素要计算 36 个源像素的加权，4 倍意味着像素量变成 16 倍，计算量很大。建议大图用 2 倍。</p></div><div class="faq-item"><h3>和 AI 超分有什么区别？</h3><p>AI 超分用神经网络"猜测"并补全细节，效果更惊艳但可能生成不真实的内容。本工具是纯数学插值，结果忠实于原图，可预测性更强。</p></div><div class="faq-item"><h3>放大的上限是多少？</h3><p>输出单边最大 4000 像素。超过这个值时倍数会自动下调，避免浏览器内存溢出。</p></div>
+</div>
+<div class="content-block">
+<h2>先算输出像素和可打印尺寸，再决定放大几倍</h2>
+<p>放大倍数是边长倍数，像素总量按平方增长，这决定了速度和文件大小：</p>
+<table class="spec-table"><tbody>
+<tr><th>800 × 600 放大 2 倍</th><td>1600 × 1200，像素从 48 万变 192 万（4 倍）。按 300 dpi 打印，宽度约 1600 ÷ 300 × 2.54 ≈ 13.5 cm。</td></tr>
+<tr><th>800 × 600 放大 4 倍</th><td>3200 × 2400，像素变成原来的 16 倍，计算和 PNG 体积都明显上升，但真实细节并不会因此多出 16 倍。</td></tr>
+<tr><th>1500 像素宽放大 4 倍</th><td>理论输出 6000 像素，超过单边 4000 上限，倍数会被自动下调，结果未必是你以为的尺寸，下载后请核对实际像素。</td></tr>
+</tbody></table>
+<p>不同内容值得放大的程度也不同：截图里的文字、线条图放大后边缘更利落，适合塞进文档或投屏；本身已经糊掉的人脸和二维码放大只是把模糊摊大，二维码应回到<a href="/zh/tools/qrcode">二维码生成</a>按原内容重做。带噪点或压缩块的图先<a href="/zh/tools/denoise">去噪</a>再放大，否则伪影会被一起放大成更醒目的斑块。</p>
 </div>
 <div class="content-block">
 <h2>试试其它工具</h2>

@@ -146,7 +146,7 @@
 <section class="content-section">
 <div class="container">
 <div class="content-block">
-<h1 style="font-size:clamp(24px,4vw,34px);font-weight:800;margin-bottom:6px;">FAQ</h1>
+<h1 style="font-size:clamp(24px,4vw,34px);font-weight:800;margin-bottom:6px;">PicCalc FAQ: uploads, formats and size limits</h1>
 </div>
 <div class="content-block">
 <h2>About using the site</h2>
@@ -227,6 +227,30 @@
 <div class="faq-item">
 <div class="faq-question">Is there a file size limit?</div>
 <div class="faq-answer">No explicit byte limit, but there is a practical one. A file under about 5 MB and under 3000 px on the long side will process comfortably on a desktop browser; larger files take longer and are more likely to exhaust the tab's memory, especially on a phone.</div>
+</div>
+<div class="faq-item">
+<div class="faq-question">My favicon looks fine large but blurry in the tab. Why?</div>
+<div class="faq-answer">A browser tab shows the 16&times;16 entry, which has only 256 pixels. Detail that reads at 256&nbsp;px &mdash; small type, a face, thin lines &mdash; collapses at that size no matter how good the source is. Use a single letter or a flat two-colour mark for the small entries, and check the result with the <a href="/guides/icon-qa-checklist">12-cell QA sheet</a> before deploying.</div>
+</div>
+<div class="faq-item">
+<div class="faq-question">My transparent PNG turned black after I sent it. What happened?</div>
+<div class="faq-answer">Something in the chain flattened the alpha channel onto black: a format that cannot hold transparency (JPEG), a viewer showing its own backdrop, or a chat app transcoding the file. The PNG itself is often still fine. The <a href="/guides/transparency-accident-report">transparency accident report</a> separates the six causes and how to tell them apart from the edge of the image.</div>
+</div>
+<div class="faq-item">
+<div class="faq-question">I changed the DPI but the image did not get sharper. Why?</div>
+<div class="faq-answer">DPI is an instruction about print size, not a store of detail. A 1000&nbsp;px image printed at 10 inches is 100 dpi whatever the metadata says; changing the number only changes the suggested print size. Sharpness comes from pixels: divide pixel width by print width in inches to get the real figure.</div>
+</div>
+<div class="faq-item">
+<div class="faq-question">How do I hit an exact KB limit without ruining the text?</div>
+<div class="faq-answer">Reduce the pixel dimensions to what will actually be displayed first, then lower quality in small steps, checking the exported size each time. Quality around 65&ndash;75 on a right-sized image keeps text readable far better than crushing an oversized image to quality 40. The <a href="/guides/compress-to-size">compress-to-size guide</a> walks through the order.</div>
+</div>
+<div class="faq-item">
+<div class="faq-question">Can I use the results commercially?</div>
+<div class="faq-answer">PicCalc adds no watermark and claims no rights over your output. What you may do with a result still depends on your rights in the source image &mdash; a photo you took or licensed is yours to use; processing someone else&rsquo;s image here does not transfer their rights to you.</div>
+</div>
+<div class="faq-item">
+<div class="faq-question">A guide number disagrees with my own test. Who is right?</div>
+<div class="faq-answer">Possibly you. Measured reports carry the date they were run, and browsers change. Send the file format, pixel size, settings and result via the <a href="/contact">Contact page</a>; we check it against the live tool and record corrections in the <a href="/guides/changelog">Lab Changelog</a> rather than silently editing the report.</div>
 </div>
 </div>
 </div>

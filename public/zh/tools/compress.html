@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>在线压缩图片 — 减小体积，尽量保住画质</title>
+<title>图片压缩减小体积：质量与宽度双控 | PicCalc</title>
 <meta content="用质量滑块与可选宽度上限缩小图片体积，即时对比前后大小，全程在本地运行。" name="description"/>
 <meta content="图片压缩, 减小图片体积, JPG 压缩, 压缩画质对比" name="keywords"/>
 <link href="https://piccalc.com/zh/tools/compress" rel="canonical"/>
@@ -12,11 +12,11 @@
 <meta content="PicCalc" property="og:site_name"/>
 <meta content="zh_CN" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
-<meta content="在线压缩图片 — 减小体积，尽量保住画质 | PicCalc" property="og:title"/>
+<meta content="图片压缩减小体积：质量与宽度双控 | PicCalc | PicCalc" property="og:title"/>
 <meta content="用质量滑块与可选宽度上限缩小图片体积，即时对比前后大小，全程在本地运行。" property="og:description"/>
 <meta content="https://piccalc.com/zh/tools/compress" property="og:url"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="在线压缩图片 — 减小体积，尽量保住画质 | PicCalc" name="twitter:title"/>
+<meta content="图片压缩减小体积：质量与宽度双控 | PicCalc | PicCalc" name="twitter:title"/>
 <meta content="用质量滑块与可选宽度上限缩小图片体积，即时对比前后大小，全程在本地运行。" name="twitter:description"/>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -134,7 +134,7 @@
 <a class="back-link" href="/zh/">← 返回首页</a>
 <div class="tool-header">
 <h1>🗜️ 图片压缩</h1>
-<p>调低质量参数或限制最大宽度，减小图片体积，实时对比压缩效果</p>
+<p>报名、招聘系统限制图片 KB 时，调质量或限制最大宽度减小体积，实时对比压缩前后大小</p>
 </div>
 <section class="tool-quickstart" aria-labelledby="qs-compress">
 <div class="qs-head">
@@ -250,6 +250,16 @@
 <div class="faq-answer">不能。有损压缩丢弃的信息无法找回，请保留原图。</div>
 </div>
 </div>
+</div>
+<div class="content-block">
+<h2>卡在 200KB 以内时，给自己留一条安全线</h2>
+<p>报名、招聘、政务系统写“不超过 200KB”，不同系统对 KB 的算法可能不同：按 1000 字节算是 200,000 字节，按 1024 字节算是 204,800 字节。把成品压到 190,000 字节以内，两种算法都能过，不必在提交截止前反复试错。同理，限制 500KB 就瞄准 475KB 以内，限制 1MB 就瞄准 950KB 以内。</p>
+<ol class="steps-list">
+<li>先定像素尺寸：系统给了像素要求就先<a href="/zh/tools/crop">裁到那个尺寸</a>，没给就把最大宽度设到实际展示需要的大小，手机上看的图长边 1600 像素通常足够。</li>
+<li>质量从 75 开始试，超了每次降 5–10；还超就回到上一步再缩宽度，而不是把质量一路降到 40 以下——文字和人脸边缘会先出现块状伪影。</li>
+<li>放大到 100% 检查文字边缘和人脸，确认能接受再提交；每次都从原图重新压，不要拿压过的成品再压。</li>
+</ol>
+<p>发微信则相反：普通图片消息本身会被平台再压缩，提前压得太狠只会叠加损失；需要对方拿到清晰版时用文件方式发送，并先把体积压到可接受范围。更完整的反推方法见<a href="/zh/guides/compress-to-size">压缩到指定 KB</a>。</p>
 </div>
 <div class="content-block">
 <h2>试试其它工具</h2>

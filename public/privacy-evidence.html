@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Privacy evidence: watch the Network panel yourself | PicCalc</title>
-<meta content="A reproducible test: open DevTools, upload a photo to any PicCalc tool, and confirm that no request carries the image. Includes what local processing means and its limits." name="description"/>
+<meta content="A reproducible test: open DevTools, process a photo in any PicCalc tool, and confirm that no request carries the image. Includes what local processing means and its limits." name="description"/>
 <meta content="image privacy, local processing, no upload, EXIF GPS, network panel" name="keywords"/>
 <link href="https://piccalc.com/privacy-evidence" rel="canonical"/>
 <link rel="alternate" hreflang="en" href="https://piccalc.com/privacy-evidence"/>
@@ -96,6 +96,16 @@
 <li><strong>Very large files can exceed browser memory.</strong> Editing tools cap the working side at 3000 px; crop and upscale cap at 4000 px.</li>
 </ul>
 
+
+<h2>Reading the panel: what counts as evidence</h2>
+<p>The test only means something if you know what you are looking at, so here is how to read the list. Page assets &mdash; the HTML, stylesheet, scripts and tool icons &mdash; load once when the page opens, before you have chosen any file. After that, choosing a photo and moving a slider should add <strong>no new request at all</strong>: decoding, editing and previewing are local arithmetic. When you click download, the browser saves a <code>blob:</code> URL generated in the tab; that is not a network request and will not appear as one.</p>
+<ul>
+<li><strong>Not evidence of upload:</strong> requests that happened before you picked a file, the favicon, and &mdash; if you run the test on the homepage rather than a tool page &mdash; advertising requests. Those carry page context, not your image, which is why the cleanest test uses a tool page.</li>
+<li><strong>Would be evidence:</strong> a POST or PUT request that appears when you select or edit a file, especially one whose payload size is close to your photo&rsquo;s file size. Click any suspicious request and inspect its payload; on PicCalc tool pages you should find nothing to click.</li>
+<li><strong>The offline variant:</strong> load a tool page fully, switch DevTools to Offline (or turn on airplane mode), then process a photo end to end. If the result downloads, the processing cannot have depended on a server. Reloading while offline will fail &mdash; the page itself still has to be fetched once per session, because there is no installed offline copy.</li>
+</ul>
+<p>Browser differences are minor: Chrome and Edge open DevTools with F12, Firefox also uses F12 and labels the filter the same way, and Safari needs the Develop menu enabled in Settings before &ldquo;Show Web Inspector&rdquo; appears. On a phone there is no practical Network panel, which is why we suggest running the check once on a desktop browser; the tool code served to your phone is the same code you just inspected.</p>
+<p>One honest boundary: this test proves your <em>image</em> is not uploaded. It does not make the visit invisible &mdash; the hosting CDN still logs the page request itself, and advertising on the homepage sets cookies as described in the <a href="/privacy">privacy policy</a>. Keeping those two claims separate is the point of this page.</p>
 <h2>Related</h2>
 <p><a href="/privacy">Privacy policy</a> · <a href="/tools/exif">EXIF cleaner</a> · <a href="/guides/metadata-trail">What a photo's metadata reveals</a> · <a href="/guides/transparency-accident-report">Transparency accident report</a></p>
 </div>

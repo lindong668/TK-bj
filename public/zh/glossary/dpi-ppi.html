@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>DPI 与 PPI是什么 | PicCalc</title>
-<meta content="打印墨点密度与图像像素密度的区别，以及为什么真正决定清晰度的是像素。 中英双语词条，附本站工具与延伸阅读。" name="description"/>
+<title>DPI 和 PPI 有什么区别？打印需要多少像素 | PicCalc</title>
+<meta content="图文店说“要 300 的”到底要多少像素？6 寸照片、A4 整页、295×413 证件照逐个算清，以及为什么只改 DPI 数字没有用。" name="description"/>
 <meta content="DPI 与 PPI, 图片词典, DPI and PPI" name="keywords"/>
 <link href="https://piccalc.com/zh/glossary/dpi-ppi" rel="canonical"/>
 <link rel="alternate" hreflang="en" href="https://piccalc.com/glossary/dpi-ppi"/>
@@ -15,8 +15,8 @@
 <meta content="PicCalc" property="og:site_name"/>
 <meta content="zh_CN" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
-<meta content="DPI 与 PPI是什么 | PicCalc" property="og:title"/>
-<meta content="打印墨点密度与图像像素密度的区别，以及为什么真正决定清晰度的是像素。 中英双语词条，附本站工具与延伸阅读。" property="og:description"/>
+<meta content="DPI 和 PPI 有什么区别？打印需要多少像素 | PicCalc" property="og:title"/>
+<meta content="图文店说“要 300 的”到底要多少像素？6 寸照片、A4 整页、295×413 证件照逐个算清，以及为什么只改 DPI 数字没有用。" property="og:description"/>
 <meta content="https://piccalc.com/zh/glossary/dpi-ppi" property="og:url"/>
 <meta content="summary_large_image" name="twitter:card"/>
 
@@ -44,7 +44,7 @@
       .lang-toggle:hover { border-color: var(--primary, #6366f1); color: var(--primary, #6366f1); }
     </style>
 
-<meta content="DPI 与 PPI是什么 | PicCalc" name="twitter:title"/><meta content="打印墨点密度与图像像素密度的区别，以及为什么真正决定清晰度的是像素。 中英双语词条，附本站工具与延伸阅读。" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PicCalc","item":"https://piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"参考","item":"https://piccalc.com/zh/reference"},{"@type":"ListItem","position":3,"name":"DPI 与 PPI","item":"https://piccalc.com/zh/glossary/dpi-ppi"}]}</script>
+<meta content="DPI 和 PPI 有什么区别？打印需要多少像素 | PicCalc" name="twitter:title"/><meta content="图文店说“要 300 的”到底要多少像素？6 寸照片、A4 整页、295×413 证件照逐个算清，以及为什么只改 DPI 数字没有用。" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PicCalc","item":"https://piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"参考","item":"https://piccalc.com/zh/reference"},{"@type":"ListItem","position":3,"name":"DPI 与 PPI","item":"https://piccalc.com/zh/glossary/dpi-ppi"}]}</script>
 </head>
 <body>
 <header class="header">
@@ -69,12 +69,18 @@
 <div class="container">
 <div style="max-width:900px;margin:0 auto;">
 <div class="guide-top"><a class="guide-back" href="/zh/">← 返回首页</a><span class="guide-crumb"><a href="/zh/" style="color:var(--text-muted);">首页</a><span>› <a href="/zh/reference" style="color:var(--text-muted);">参考</a> › DPI 与 PPI</span></span></div>
-<h1>DPI 与 PPI</h1>
-<div class="guide-lead">打印墨点密度与图像像素密度的区别，以及为什么真正决定清晰度的是像素。</div>
+<h1>DPI 与 PPI：打印到底需要多少像素</h1>
+<div class="guide-lead">图文店说“要 300 的”到底要多少像素？6 寸照片、A4 整页、295×413 证件照逐个算清，以及为什么只改 DPI 数字没有用。</div>
 <p class="gloss-def">打印墨点密度与图像像素密度的区别，以及为什么真正决定清晰度的是像素。</p><p><strong>DPI</strong>（dots per inch）原本描述打印机每英寸打多少墨点，<strong>PPI</strong>（pixels per inch）描述图像每英寸有多少像素。一张 3000×2000 的图，标 72 DPI 或 300 DPI，像素一个都不变，只是排版软件按“像素 ÷ DPI”算出不同的物理宽度：72 DPI 约 105.8 cm，300 DPI 约 25.4 cm。屏幕只认像素，不认这个数字。</p>
 <p>打印店要求“300 DPI”、报名系统要求“295×413 像素”、Word 里插图突然变得巨大或很小，都是这个换算在起作用。判断够不够：目标打印尺寸（英寸）× 目标 PPI，就是所需像素。比如 6 英寸宽、300 PPI，需要 1800 px 宽。</p>
 <p>本站的<a href="/zh/tools/resize">尺寸调整</a>直接改像素，<a href="/zh/tools/crop">裁剪</a>按像素裁切，<a href="/zh/tools/to-pdf">图片转 PDF</a>按 A4 排版，都不会凭空提高清晰度。要放大且不糊，只能用<a href="/zh/tools/upscale">图片放大</a>，单边上限 4000 px。</p>
-<p class="myth"><strong>常见误解：</strong>把 DPI 从 72 改成 300 不会增加细节，只会让它在排版软件里显示得更小。</p><h2>本站相关工具</h2><p><a href="/zh/tools/resize">尺寸调整</a> · <a href="/zh/tools/id-photo">旋转与镜像</a> · <a href="/zh/tools/to-pdf">图片转 PDF</a></p><h2>继续阅读</h2><p><a href="/zh/guides/resolution-dpi">分辨率与 DPI</a> · <a href="/zh/guides/id-photo-sizes">证件照尺寸</a></p><h2>相邻词条</h2><p><a href="/zh/glossary/exif-gps">EXIF 与 GPS</a> · <a href="/zh/glossary/icc-profile">ICC 色彩配置</a> · <a href="/zh/glossary/alpha-premultiplied">Alpha 与预乘透明</a> · <a href="/zh/glossary/bit-depth">位深</a></p><p style="margin-top:22px;"><a href="/zh/glossary">← 返回词典索引</a></p>
+<h2>先算像素，再谈 DPI：几个常用尺寸</h2>
+<p>去图文店印照片、做海报时，老板常说“要 300 的”。这句话少了后半句——印多大。公式只有一条：<strong>英寸 × PPI = 需要的像素</strong>。6 寸照片（6×4 英寸，约 15.2×10.2 cm）按 300 PPI 需要 1800×1200 像素，按 150 PPI 只需 900×600；A4 整页 210×297 mm 换算成 8.27×11.69 英寸，300 PPI 要 2480×3508 像素，约 870 万像素。要是 A4 留 10 mm 页边距，可印范围 190×277 mm，300 PPI 约需 2244×3272。</p>
+<p>反过来算更实在：<strong>像素宽 ÷ 打印宽（英寸）= 实际 PPI</strong>。一张 1800 像素宽的图印 6 英寸宽是 300 PPI，硬拉到 12 英寸宽就只剩 150 PPI，文件里标多少 DPI 都不改变这个事实。去店里之前自己先除一遍，就知道会不会糊，不用等老板摇头。</p>
+<h2>295×413 这个数是哪来的</h2>
+<p>考试报名、办证系统常要求 295×413 像素，它不是什么神秘规格，就是 25×35 mm 的一寸证件照按 300 PPI 换算的结果：25÷25.4×300≈295，35÷25.4×300≈413。所以系统卡的是像素和长宽比，你传一张像素够大但比例不对的图，照样会被裁掉头顶或直接拒绝。先裁到 25:35 的比例、再缩到 295×413，才是对的顺序。</p>
+<p>还有个常见坑：微信里发“原图”或不发原图，收到的像素可能完全不同。给打印店发文件前，在手机相册详情里看一眼实际像素尺寸，别凭文件大小猜。</p>
+<p class="myth"><strong>常见误解：</strong>把 DPI 从 72 改成 300 不会增加细节，只会让它在排版软件里显示得更小。</p><h2>本站相关工具</h2><p><a href="/zh/tools/resize">尺寸调整</a> · <a href="/zh/tools/id-photo">旋转与镜像</a> · <a href="/zh/tools/to-pdf">图片转 PDF</a></p><h2>继续阅读</h2><p><a href="/zh/guides/resolution-dpi">分辨率与 DPI</a> · <a href="/zh/guides/id-photo-sizes">证件照尺寸</a></p><h2>相邻词条</h2><p><a href="/zh/glossary/exif-gps">EXIF 与 GPS</a> · <a href="/zh/glossary/colour-gamut-srgb">色域、sRGB 与 ICC</a> · <a href="/zh/glossary/alpha-premultiplied">Alpha 与预乘透明</a> · <a href="/zh/glossary/bit-depth">位深</a></p><p style="margin-top:22px;"><a href="/zh/glossary">← 返回词典索引</a></p>
 </div>
 </div>
 </section>

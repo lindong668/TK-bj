@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>隐私实证：自己看 Network 面板 | PicCalc</title>
-<meta content="一套可复现的测试：打开开发者工具，把照片上传到任意 PicCalc 工具，确认没有任何请求携带图片。同时说明“本地处理”的边界。" name="description"/>
+<meta content="一套可复现的测试：打开开发者工具，在任意 PicCalc 工具里处理一张照片，确认没有任何请求携带图片。同时说明“本地处理”的边界。" name="description"/>
 <meta content="图片隐私, 本地处理, 不上传, EXIF GPS, Network 面板" name="keywords"/>
 <link href="https://piccalc.com/zh/privacy-evidence" rel="canonical"/>
 <link rel="alternate" hreflang="en" href="https://piccalc.com/privacy-evidence"/>
@@ -96,6 +96,16 @@
 <li><strong>超大文件会撞上浏览器内存上限。</strong> 编辑类工具的工作边长上限为 3000 px，裁剪与放大上限为 4000 px。</li>
 </ul>
 
+
+<h2>怎么看面板：什么算证据、什么不算</h2>
+<p>光打开 Network 面板还不够，得知道看什么。页面资源——HTML、样式、脚本、工具图标——在打开页面时一次性加载完，那时你还没选任何文件。之后选照片、拖滑块，列表里应该<strong>不再出现新请求</strong>：解码、编辑、预览都是本地运算。点下载时浏览器保存的是标签页内生成的 <code>blob:</code> 地址，那不是网络请求，也不会出现在列表里。</p>
+<ul>
+<li><strong>不算上传证据的：</strong>选文件之前就已发生的请求、favicon 请求；如果你在首页而不是工具页做测试，还会有广告请求——它们带的是页面上下文，不是你的图片，所以最干净的测法是在工具页做。</li>
+<li><strong>算上传证据的：</strong>选文件或调整参数的瞬间冒出 POST/PUT 请求，尤其请求体大小接近你照片的文件大小。点开可疑请求看它的载荷；在 PicCalc 工具页上，你应该找不到可点的东西。</li>
+<li><strong>离线测法：</strong>先把工具页完整打开，再把 Network 切到 Offline（或开飞行模式），然后把一张照片从头处理到下载。能出结果，就说明处理不依赖服务器。离线状态下刷新会失败——页面本身每次会话仍需联网取一次，本站没有可安装的离线版。</li>
+</ul>
+<p>各浏览器差别不大：Chrome、Edge 按 F12 打开开发者工具；Firefox 同样是 F12，过滤器叫法一致；Safari 要先在设置里打开&ldquo;开发&rdquo;菜单，才有&ldquo;显示网页检查器&rdquo;。手机上没有实用的 Network 面板，微信内置浏览器里更看不到，所以建议在电脑浏览器上验一次——手机上加载的工具代码与你刚检查的是同一份。</p>
+<p>还有一条边界要说清：这套测试证明的是你的<em>图片</em>没有被上传，不等于这次访问完全隐形——托管 CDN 仍会记录页面请求本身，首页广告的 Cookie 情况见<a href="/zh/privacy">隐私政策</a>。把这两件事分开，正是这一页的用意。</p>
 <h2>相关</h2>
 <p><a href="/zh/privacy">隐私政策</a> · <a href="/zh/tools/exif">EXIF 清除工具</a> · <a href="/zh/guides/metadata-trail">照片元数据会暴露什么</a> · <a href="/zh/guides/transparency-accident-report">透明 PNG 事故报告</a></p>
 </div>

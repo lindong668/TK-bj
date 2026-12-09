@@ -1682,3 +1682,6 @@ pre>code{white-space:pre}
   .tool-nav{gap:9px}
   .tool-nav a{font-size:12.5px}
 }
+
+/* V81 窄屏表格防溢出：spec-table 等表格在手机上横向滚动而非撑宽页面 */
+@media(max-width:760px){table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}

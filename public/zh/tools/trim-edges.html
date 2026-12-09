@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>自动去除白边与纯色边框 | PicCalc</title>
+<title>自动去除图片白边与纯色边框 | PicCalc</title>
 <meta content="自动识别并裁掉截图、扫描件与商品图四周的纯白或纯色边，容差可调，支持标准与圆角友好两种模式。" name="description"/>
 <meta content="去除白边, 自动裁边, 纯色边框, 圆角白边, 截图去边" name="keywords"/>
 <link href="https://piccalc.com/zh/tools/trim-edges" rel="canonical"/>
@@ -12,11 +12,11 @@
 <meta content="PicCalc" property="og:site_name"/>
 <meta content="zh_CN" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
-<meta content="自动去除白边与纯色边框 | PicCalc" property="og:title"/>
+<meta content="自动去除图片白边与纯色边框 | PicCalc" property="og:title"/>
 <meta content="自动识别并裁掉截图、扫描件与商品图四周的纯白或纯色边，容差可调，支持标准与圆角友好两种模式。" property="og:description"/>
 <meta content="https://piccalc.com/zh/tools/trim-edges" property="og:url"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="自动去除白边与纯色边框 | PicCalc" name="twitter:title"/>
+<meta content="自动去除图片白边与纯色边框 | PicCalc" name="twitter:title"/>
 <meta content="自动识别并裁掉截图、扫描件与商品图四周的纯白或纯色边，容差可调，支持标准与圆角友好两种模式。" name="twitter:description"/>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -249,6 +249,13 @@
 
 <h2>顺序与不可逆性</h2>
 <p>裁剪按上、下、左、右依次进行，每裁一条边都会重新计算剩余区域，所以不对称的留白也能处理。结果是重新绘制的 PNG，不做二次压缩。裁剪是破坏性的：页面里可以重新上传再来一次，但下载后的文件无法还原，请保留原图。</p>
+</div>
+<div class="content-block">
+<h2>电商白底图去边后，还差一步才算主图</h2>
+<p>商品图四周留白参差不齐时，先去边能把主体外接框找出来，但去完边每张图的宽高比各不相同，直接上架列表页仍会忽大忽小。完整顺序是：去边 → 按平台比例<a href="/zh/tools/crop">裁剪或补白</a>成统一画布（常见是方图）→ 再压缩到平台体积要求。只做第一步就上传，平台自动裁切时反而可能切掉商品边缘。</p>
+<p>容差的试法建议用结果尺寸当判据：从默认 18 开始，记录裁掉的像素；边缘还剩一圈浅灰线就加到 25–35；一旦发现白色商品（白鞋、白衬衫、白家电）的轮廓被吃掉，说明容差过高，退回上一档。主体本身就是白色又贴着白边时，自动判定先天困难，宁可少裁一点留一圈边，也别把商品形状裁坏。扫描件的黑边同理：先确认裁掉的是扫描仪边框而不是页眉页脚文字，再下载归档。</p>
+<p>去边前记下原图尺寸，去完对比裁掉的像素数，数字异常大时多半是把主体的一部分也裁了。</p>
+<p>截图去边后如果还要标注或加框，先去边再做后两步，否则标注位置会随裁剪一起偏移。</p>
 </div>
 <div class="content-block">
 <h2>试试其它工具</h2>

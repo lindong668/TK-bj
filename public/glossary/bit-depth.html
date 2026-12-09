@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Bit depth explained | PicCalc</title>
-<meta content="8-bit versus 16-bit colour, and where banding comes from. A bilingual glossary entry with tools and further reading on PicCalc." name="description"/>
+<title>8-bit vs 16-bit colour: why gradients show banding | PicCalc</title>
+<meta content="256 versus 65,536 levels per channel, and the exact conditions — smooth gradient, narrow value range, large area — that make banding appear." name="description"/>
 <meta content="Bit depth, image glossary, 位深" name="keywords"/>
 <link href="https://piccalc.com/glossary/bit-depth" rel="canonical"/>
 <link rel="alternate" hreflang="en" href="https://piccalc.com/glossary/bit-depth"/>
@@ -15,12 +15,12 @@
 <meta content="PicCalc" property="og:site_name"/>
 <meta content="en_US" property="og:locale"/>
 <meta content="zh_CN" property="og:locale:alternate"/>
-<meta content="Bit depth explained | PicCalc" property="og:title"/>
-<meta content="8-bit versus 16-bit colour, and where banding comes from. A bilingual glossary entry with tools and further reading on PicCalc." property="og:description"/>
+<meta content="8-bit vs 16-bit colour: why gradients show banding | PicCalc" property="og:title"/>
+<meta content="256 versus 65,536 levels per channel, and the exact conditions — smooth gradient, narrow value range, large area — that make banding appear." property="og:description"/>
 <meta content="https://piccalc.com/glossary/bit-depth" property="og:url"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Bit depth explained | PicCalc" name="twitter:title"/>
-<meta content="8-bit versus 16-bit colour, and where banding comes from. A bilingual glossary entry with tools and further reading on PicCalc." name="twitter:description"/>
+<meta content="8-bit vs 16-bit colour: why gradients show banding | PicCalc" name="twitter:title"/>
+<meta content="256 versus 65,536 levels per channel, and the exact conditions — smooth gradient, narrow value range, large area — that make banding appear." name="twitter:description"/>
 
 
 <link href="/favicon.ico" rel="icon" sizes="any"/>
@@ -69,12 +69,22 @@
 <div class="container">
 <div style="max-width:900px;margin:0 auto;">
 <div class="guide-top"><a class="guide-back" href="/">← Back to home</a><span class="guide-crumb"><a href="/" style="color:var(--text-muted);">Home</a><span>› <a href="/reference" style="color:var(--text-muted);">Reference</a> › Bit depth</span></span></div>
-<h1>Bit depth</h1>
-<div class="guide-lead">8-bit versus 16-bit colour, and where banding comes from.</div>
+<h1>Bit depth: 8-bit, 10-bit and 16-bit</h1>
+<div class="guide-lead">256 versus 65,536 levels per channel, and the exact conditions — smooth gradient, narrow value range, large area — that make banding appear.</div>
 <p class="gloss-def">8-bit versus 16-bit colour, and where banding comes from.</p><p><strong>Bit depth</strong> is how many bits each channel uses. 8 bits per channel gives 256 levels and about 16.7 million colours; 16 bits gives far finer steps and is used for RAW, scanning and print retouching. Browser canvas is effectively 8-bit, so anything wider is quantised.</p>
 <p>You meet it when a sky gradient shows visible bands, a black-and-white conversion breaks into steps, or a 16-bit TIFF shrinks dramatically after passing through a web tool.</p>
 <p>Our tools process and export 8-bit PNG/JPEG — enough for screens and social. Keep the original 16-bit file if you plan more print retouching.</p>
-<p class="myth"><strong>Common misconception:</strong> 8-bit is always insufficient. For screen output it is usually fine; repeated lossy compression causes more damage.</p><h2>Tools on this site</h2><p><a href="/tools/adjust">Colour Adjust</a> · <a href="/tools/palette">Colour Palette</a></p><h2>Keep reading</h2><p><a href="/guides/adjust-curve-lab">Adjust curve lab</a></p><h2>Related terms</h2><p><a href="/glossary/dpi-ppi">DPI and PPI</a> · <a href="/glossary/exif-gps">EXIF and GPS</a> · <a href="/glossary/icc-profile">ICC profiles</a> · <a href="/glossary/alpha-premultiplied">Alpha and premultiplied alpha</a></p><p style="margin-top:22px;"><a href="/glossary">← Back to the glossary</a></p>
+<h2>Levels per channel, counted</h2>
+<div class="table-wrap"><table class="spec">
+<tr><th>Bit depth</th><th>Levels per channel</th><th>Colour combinations</th></tr>
+<tr><td>8-bit</td><td>256</td><td>256³ = 16,777,216</td></tr>
+<tr><td>10-bit</td><td>1,024</td><td>1024³ ≈ 1.07 billion</td></tr>
+<tr><td>16-bit</td><td>65,536</td><td>65536³ ≈ 2.8 × 10¹⁴</td></tr>
+</table></div>
+<p>The combination count is the least useful number here — no screen shows a billion distinct colours at once. What matters is step size where the image actually lives: in a smooth gradient.</p>
+<h2>When banding appears</h2>
+<p>Suppose a sky fades from level 180 to level 190 across 1000 rows of pixels. In 8-bit there are only 11 distinct values for those 1000 rows, so each value repeats for roughly 1000 ÷ 11 ≈ 91 rows — visible bands with hard borders between them. The same fade in 10-bit has about four times as many steps, and 16-bit has 256 times as many, so the steps fall below what the eye can separate. Banding is therefore worst when three things coincide: a very smooth gradient, a narrow range of values, and a large area. Heavy editing makes it worse, because lifting shadows stretches a handful of dark levels across a wide output range. Adding a little noise or dither before exporting to 8-bit — for example after <a href="/tools/adjust">colour adjustment</a> — breaks the bands up, which is why a slightly grainy sky often looks smoother than a “clean” one.</p>
+<p class="myth"><strong>Common misconception:</strong> 8-bit is always insufficient. For screen output it is usually fine; repeated lossy compression causes more damage.</p><h2>Tools on this site</h2><p><a href="/tools/adjust">Colour Adjust</a> · <a href="/tools/palette">Colour Palette</a></p><h2>Keep reading</h2><p><a href="/guides/adjust-curve-lab">Adjust curve lab</a></p><h2>Related terms</h2><p><a href="/glossary/dpi-ppi">DPI and PPI</a> · <a href="/glossary/exif-gps">EXIF and GPS</a> · <a href="/glossary/colour-gamut-srgb">Colour gamut, sRGB and ICC</a> · <a href="/glossary/alpha-premultiplied">Alpha and premultiplied alpha</a></p><p style="margin-top:22px;"><a href="/glossary">← Back to the glossary</a></p>
 </div>
 </div>
 </section>

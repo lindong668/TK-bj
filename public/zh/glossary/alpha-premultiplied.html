@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Alpha 与预乘透明是什么 | PicCalc</title>
-<meta content="透明度通道，以及半透明边缘为什么会发白、发黑或发灰。 中英双语词条，附本站工具与延伸阅读。" name="description"/>
+<title>预乘 Alpha 是什么？透明 PNG 边缘为什么发灰 | PicCalc</title>
+<meta content="透明 PNG 缩小后为什么长灰边、黑边：拿一个半透明像素，把直通与预乘两种存法算给你看。" name="description"/>
 <meta content="Alpha 与预乘透明, 图片词典, Alpha and premultiplied alpha" name="keywords"/>
 <link href="https://piccalc.com/zh/glossary/alpha-premultiplied" rel="canonical"/>
 <link rel="alternate" hreflang="en" href="https://piccalc.com/glossary/alpha-premultiplied"/>
@@ -15,8 +15,8 @@
 <meta content="PicCalc" property="og:site_name"/>
 <meta content="zh_CN" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
-<meta content="Alpha 与预乘透明是什么 | PicCalc" property="og:title"/>
-<meta content="透明度通道，以及半透明边缘为什么会发白、发黑或发灰。 中英双语词条，附本站工具与延伸阅读。" property="og:description"/>
+<meta content="预乘 Alpha 是什么？透明 PNG 边缘为什么发灰 | PicCalc" property="og:title"/>
+<meta content="透明 PNG 缩小后为什么长灰边、黑边：拿一个半透明像素，把直通与预乘两种存法算给你看。" property="og:description"/>
 <meta content="https://piccalc.com/zh/glossary/alpha-premultiplied" property="og:url"/>
 <meta content="summary_large_image" name="twitter:card"/>
 
@@ -44,7 +44,7 @@
       .lang-toggle:hover { border-color: var(--primary, #6366f1); color: var(--primary, #6366f1); }
     </style>
 
-<meta content="Alpha 与预乘透明是什么 | PicCalc" name="twitter:title"/><meta content="透明度通道，以及半透明边缘为什么会发白、发黑或发灰。 中英双语词条，附本站工具与延伸阅读。" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PicCalc","item":"https://piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"参考","item":"https://piccalc.com/zh/reference"},{"@type":"ListItem","position":3,"name":"Alpha 与预乘透明","item":"https://piccalc.com/zh/glossary/alpha-premultiplied"}]}</script>
+<meta content="预乘 Alpha 是什么？透明 PNG 边缘为什么发灰 | PicCalc" name="twitter:title"/><meta content="透明 PNG 缩小后为什么长灰边、黑边：拿一个半透明像素，把直通与预乘两种存法算给你看。" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PicCalc","item":"https://piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"参考","item":"https://piccalc.com/zh/reference"},{"@type":"ListItem","position":3,"name":"Alpha 与预乘透明","item":"https://piccalc.com/zh/glossary/alpha-premultiplied"}]}</script>
 </head>
 <body>
 <header class="header">
@@ -70,11 +70,15 @@
 <div style="max-width:900px;margin:0 auto;">
 <div class="guide-top"><a class="guide-back" href="/zh/">← 返回首页</a><span class="guide-crumb"><a href="/zh/" style="color:var(--text-muted);">首页</a><span>› <a href="/zh/reference" style="color:var(--text-muted);">参考</a> › Alpha 与预乘透明</span></span></div>
 <h1>Alpha 与预乘透明</h1>
-<div class="guide-lead">透明度通道，以及半透明边缘为什么会发白、发黑或发灰。</div>
+<div class="guide-lead">透明 PNG 缩小后为什么长灰边、黑边：拿一个半透明像素，把直通与预乘两种存法算给你看。</div>
 <p class="gloss-def">透明度通道，以及半透明边缘为什么会发白、发黑或发灰。</p><p><strong>Alpha</strong> 是透明度通道。直通 Alpha 存 (R,G,B,A)，<strong>预乘 Alpha</strong> 存 (R×A, G×A, B×A, A)。浏览器内部多用预乘值合成；缩放或模糊时若重复乘除，半透明边缘就会出现光晕。</p>
 <p>透明 PNG 缩小后边缘发灰、图标放在深色底上出现白圈、透明图转 JPG 后边缘变黑，都是 Alpha 处理问题。JPG 没有 Alpha，透明区域必然被某种底色填充。</p>
 <p>本站编辑类工具导出 PNG 时会保留透明；需要 JPG 时请先选好底色再转。图标工具输出透明 ICO，圆角工具输出透明角。完整复盘见<a href="/zh/guides/transparency-accident-report">透明 PNG 事故报告</a>。</p>
-<p class="myth"><strong>常见误解：</strong>透明图转 JPG 后“应该自动变白”。实际取决于编码器，常见是黑或白，必须自己确认。</p><h2>本站相关工具</h2><p><a href="/zh/tools/icon-maker">ICO 图标</a> · <a href="/zh/tools/rounded">圆角裁剪</a> · <a href="/zh/tools/blur">边框与留白</a></p><h2>继续阅读</h2><p><a href="/zh/guides/remove-background">透明与干净边缘</a> · <a href="/zh/guides/transparency-accident-report">透明事故报告</a></p><h2>相邻词条</h2><p><a href="/zh/glossary/dpi-ppi">DPI 与 PPI</a> · <a href="/zh/glossary/exif-gps">EXIF 与 GPS</a> · <a href="/zh/glossary/icc-profile">ICC 色彩配置</a> · <a href="/zh/glossary/bit-depth">位深</a></p><p style="margin-top:22px;"><a href="/zh/glossary">← 返回词典索引</a></p>
+<h2>拿一个像素算给你看</h2>
+<p>一个半透明橙色像素，直通 Alpha 存的是 R=200、G=100、B=50、A=128（约半透明）；预乘存法先把颜色乘上透明度，存成约 R=100、G=50、B=25、A=128。把它叠到白底上，红色通道是 0.5×200＋0.5×255≈228；叠到黑底上是 100。两种存法描述的是同一个像素，出问题只在软件搞混时：把预乘值当直通值用会变暗，再乘一次更暗。</p>
+<h2>灰边、黑边是哪来的</h2>
+<p>缩图时要把相邻像素取平均。假设一个是不透明白色 (255,255,255,255)，旁边一个是全透明黑 (0,0,0,0)。直接对直通数值取平均，得到 (128,128,128,128)，也就是半透明灰，放在白底上就是一条脏边；先预乘再平均，存下的数字相同，但含义是“50% 不透明度的白色”，叠白底还是干净的白，叠黑底是中灰，正是白色边缘柔化后该有的样子。所以正经的<a href="/zh/tools/resize">图片缩放</a>算法都会先预乘再滤波；反过来，那些透明区域底下藏着黑色的 PNG，遇到偷懒的工具最容易长出黑边。抠图后边缘发灰，先怀疑这里，而不是怀疑原图。</p>
+<p class="myth"><strong>常见误解：</strong>透明图转 JPG 后“应该自动变白”。实际取决于编码器，常见是黑或白，必须自己确认。</p><h2>本站相关工具</h2><p><a href="/zh/tools/icon-maker">ICO 图标</a> · <a href="/zh/tools/rounded">圆角裁剪</a> · <a href="/zh/tools/blur">边框与留白</a></p><h2>继续阅读</h2><p><a href="/zh/guides/remove-background">透明与干净边缘</a> · <a href="/zh/guides/transparency-accident-report">透明事故报告</a></p><h2>相邻词条</h2><p><a href="/zh/glossary/dpi-ppi">DPI 与 PPI</a> · <a href="/zh/glossary/exif-gps">EXIF 与 GPS</a> · <a href="/zh/glossary/colour-gamut-srgb">色域、sRGB 与 ICC</a> · <a href="/zh/glossary/bit-depth">位深</a></p><p style="margin-top:22px;"><a href="/zh/glossary">← 返回词典索引</a></p>
 </div>
 </div>
 </section>

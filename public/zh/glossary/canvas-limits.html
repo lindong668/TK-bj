@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>浏览器画布上限是什么 | PicCalc</title>
-<meta content="超大图片为什么会无声失败，以及本站设了哪些上限。 中英双语词条，附本站工具与延伸阅读。" name="description"/>
+<title>Canvas 最大尺寸与内存占用怎么算 | PicCalc</title>
+<meta content="超大图片和长截图为什么在浏览器里无声失败：按每像素 4 字节算的边长—内存对照表。" name="description"/>
 <meta content="浏览器画布上限, 图片词典, Browser canvas limits" name="keywords"/>
 <link href="https://piccalc.com/zh/glossary/canvas-limits" rel="canonical"/>
 <link rel="alternate" hreflang="en" href="https://piccalc.com/glossary/canvas-limits"/>
@@ -15,8 +15,8 @@
 <meta content="PicCalc" property="og:site_name"/>
 <meta content="zh_CN" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
-<meta content="浏览器画布上限是什么 | PicCalc" property="og:title"/>
-<meta content="超大图片为什么会无声失败，以及本站设了哪些上限。 中英双语词条，附本站工具与延伸阅读。" property="og:description"/>
+<meta content="Canvas 最大尺寸与内存占用怎么算 | PicCalc" property="og:title"/>
+<meta content="超大图片和长截图为什么在浏览器里无声失败：按每像素 4 字节算的边长—内存对照表。" property="og:description"/>
 <meta content="https://piccalc.com/zh/glossary/canvas-limits" property="og:url"/>
 <meta content="summary_large_image" name="twitter:card"/>
 
@@ -44,7 +44,7 @@
       .lang-toggle:hover { border-color: var(--primary, #6366f1); color: var(--primary, #6366f1); }
     </style>
 
-<meta content="浏览器画布上限是什么 | PicCalc" name="twitter:title"/><meta content="超大图片为什么会无声失败，以及本站设了哪些上限。 中英双语词条，附本站工具与延伸阅读。" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PicCalc","item":"https://piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"参考","item":"https://piccalc.com/zh/reference"},{"@type":"ListItem","position":3,"name":"浏览器画布上限","item":"https://piccalc.com/zh/glossary/canvas-limits"}]}</script>
+<meta content="Canvas 最大尺寸与内存占用怎么算 | PicCalc" name="twitter:title"/><meta content="超大图片和长截图为什么在浏览器里无声失败：按每像素 4 字节算的边长—内存对照表。" name="twitter:description"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PicCalc","item":"https://piccalc.com/zh/"},{"@type":"ListItem","position":2,"name":"参考","item":"https://piccalc.com/zh/reference"},{"@type":"ListItem","position":3,"name":"浏览器画布上限","item":"https://piccalc.com/zh/glossary/canvas-limits"}]}</script>
 </head>
 <body>
 <header class="header">
@@ -69,12 +69,15 @@
 <div class="container">
 <div style="max-width:900px;margin:0 auto;">
 <div class="guide-top"><a class="guide-back" href="/zh/">← 返回首页</a><span class="guide-crumb"><a href="/zh/" style="color:var(--text-muted);">首页</a><span>› <a href="/zh/reference" style="color:var(--text-muted);">参考</a> › 浏览器画布上限</span></span></div>
-<h1>浏览器画布上限</h1>
-<div class="guide-lead">超大图片为什么会无声失败，以及本站设了哪些上限。</div>
+<h1>浏览器 Canvas 尺寸上限</h1>
+<div class="guide-lead">超大图片和长截图为什么在浏览器里无声失败：按每像素 4 字节算的边长—内存对照表。</div>
 <p class="gloss-def">超大图片为什么会无声失败，以及本站设了哪些上限。</p><p>canvas 的像素按 4 字节/像素存在内存里：4000×4000 就是 64 MB，8000×8000 是 256 MB。浏览器还有单边与总面积上限：Chrome 单边通常可到 16384 px，Safari 与移动端更低，且因设备而异。</p>
 <p>拼接很长的截图、放大扫描件、一次渲染多页 PDF 时最容易撞上限。表现为预览全黑、导出 0 字节、标签页卡死。</p>
 <p>本站编辑类工具把工作边长限制在 3000 px，裁剪与放大限制在 4000 px，超出的请求会先缩放。长图请分段处理，再拼接。</p>
-<p class="myth"><strong>常见误解：</strong>电脑内存大就不会失败。浏览器还有单画布面积与 GPU 纹理上限，和总内存不是一回事。</p><h2>本站相关工具</h2><p><a href="/zh/tools/resize">尺寸调整</a> · <a href="/zh/tools/upscale">图片放大</a> · <a href="/zh/tools/split">长图分割</a> · <a href="/zh/tools/to-pdf">图片转 PDF</a></p><h2>继续阅读</h2><p><a href="/zh/guides/image-to-pdf-page-geometry">PDF 页面几何</a> · <a href="/zh/guides/long-screenshot-stitch-split">长截图分割</a></p><h2>相邻词条</h2><p><a href="/zh/glossary/dpi-ppi">DPI 与 PPI</a> · <a href="/zh/glossary/exif-gps">EXIF 与 GPS</a> · <a href="/zh/glossary/icc-profile">ICC 色彩配置</a> · <a href="/zh/glossary/alpha-premultiplied">Alpha 与预乘透明</a></p><p style="margin-top:22px;"><a href="/zh/glossary">← 返回词典索引</a></p>
+<h2>边长与内存对照表</h2>
+<p>canvas 按 RGBA 四通道、每像素 4 字节存在内存里（下表 1 MB 按 1,000,000 字节计）：1000×1000 是 100 万像素、4 MB；2000×2000 是 16 MB；3000×3000 是 36 MB；4000×4000 是 64 MB；6000×6000 是 144 MB；8000×8000 是 256 MB；12000×12000 高达 576 MB。边长翻倍，内存变四倍，“再大一点”贵得非常快。</p>
+<p>这还只是单个画布的账。编辑器里同时放着原图、工作副本、撤销快照时，4000×4000 就要 3×64＝192 MB，还没算浏览器自身开销。另外决定内存的是总面积不是形状：一张 1000×20000 的长截图有 2000 万像素、80 MB，比 4000×4000 的方图还重。这就是为什么拼长图、拼聊天记录长图最容易撞上限，先用<a href="/zh/tools/split">长图分割</a>切开再处理更稳，普通照片反而没事。手机上更明显，内存和 GPU 纹理上限都比电脑低，同一张图电脑能开、手机白屏，先怀疑尺寸而不是文件损坏。</p>
+<p class="myth"><strong>常见误解：</strong>电脑内存大就不会失败。浏览器还有单画布面积与 GPU 纹理上限，和总内存不是一回事。</p><h2>本站相关工具</h2><p><a href="/zh/tools/resize">尺寸调整</a> · <a href="/zh/tools/upscale">图片放大</a> · <a href="/zh/tools/split">长图分割</a> · <a href="/zh/tools/to-pdf">图片转 PDF</a></p><h2>继续阅读</h2><p><a href="/zh/guides/image-to-pdf-page-geometry">PDF 页面几何</a> · <a href="/zh/guides/long-screenshot-stitch-split">长截图分割</a></p><h2>相邻词条</h2><p><a href="/zh/glossary/dpi-ppi">DPI 与 PPI</a> · <a href="/zh/glossary/exif-gps">EXIF 与 GPS</a> · <a href="/zh/glossary/colour-gamut-srgb">色域、sRGB 与 ICC</a> · <a href="/zh/glossary/alpha-premultiplied">Alpha 与预乘透明</a></p><p style="margin-top:22px;"><a href="/zh/glossary">← 返回词典索引</a></p>
 </div>
 </div>
 </section>

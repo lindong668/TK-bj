@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Alpha and premultiplied alpha explained | PicCalc</title>
-<meta content="Transparency channels, and why edges turn white, black or grey. A bilingual glossary entry with tools and further reading on PicCalc." name="description"/>
+<title>Premultiplied alpha: why transparent PNG edges turn grey | PicCalc</title>
+<meta content="Why a transparent PNG grows grey or black fringes when resized, shown with one semi-transparent pixel worked through both storage forms." name="description"/>
 <meta content="Alpha and premultiplied alpha, image glossary, Alpha 与预乘透明" name="keywords"/>
 <link href="https://piccalc.com/glossary/alpha-premultiplied" rel="canonical"/>
 <link rel="alternate" hreflang="en" href="https://piccalc.com/glossary/alpha-premultiplied"/>
@@ -15,12 +15,12 @@
 <meta content="PicCalc" property="og:site_name"/>
 <meta content="en_US" property="og:locale"/>
 <meta content="zh_CN" property="og:locale:alternate"/>
-<meta content="Alpha and premultiplied alpha explained | PicCalc" property="og:title"/>
-<meta content="Transparency channels, and why edges turn white, black or grey. A bilingual glossary entry with tools and further reading on PicCalc." property="og:description"/>
+<meta content="Premultiplied alpha: why transparent PNG edges turn grey | PicCalc" property="og:title"/>
+<meta content="Why a transparent PNG grows grey or black fringes when resized, shown with one semi-transparent pixel worked through both storage forms." property="og:description"/>
 <meta content="https://piccalc.com/glossary/alpha-premultiplied" property="og:url"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Alpha and premultiplied alpha explained | PicCalc" name="twitter:title"/>
-<meta content="Transparency channels, and why edges turn white, black or grey. A bilingual glossary entry with tools and further reading on PicCalc." name="twitter:description"/>
+<meta content="Premultiplied alpha: why transparent PNG edges turn grey | PicCalc" name="twitter:title"/>
+<meta content="Why a transparent PNG grows grey or black fringes when resized, shown with one semi-transparent pixel worked through both storage forms." name="twitter:description"/>
 
 
 <link href="/favicon.ico" rel="icon" sizes="any"/>
@@ -70,11 +70,15 @@
 <div style="max-width:900px;margin:0 auto;">
 <div class="guide-top"><a class="guide-back" href="/">← Back to home</a><span class="guide-crumb"><a href="/" style="color:var(--text-muted);">Home</a><span>› <a href="/reference" style="color:var(--text-muted);">Reference</a> › Alpha and premultiplied alpha</span></span></div>
 <h1>Alpha and premultiplied alpha</h1>
-<div class="guide-lead">Transparency channels, and why edges turn white, black or grey.</div>
+<div class="guide-lead">Why a transparent PNG grows grey or black fringes when resized, shown with one semi-transparent pixel worked through both storage forms.</div>
 <p class="gloss-def">Transparency channels, and why edges turn white, black or grey.</p><p><strong>Alpha</strong> is the transparency channel. Straight alpha stores (R,G,B,A); <strong>premultiplied</strong> alpha stores (R×A, G×A, B×A, A). Browsers composite with premultiplied values internally. If scaling or blurring multiplies twice, semi-transparent edges pick up halos.</p>
 <p>You see it when a transparent PNG looks grey after shrinking, an icon on a dark background gains a white outline, or a transparent image converted to JPEG gets a black fringe. JPEG has no alpha, so something must fill the empty area.</p>
 <p>Our editing tools export PNG with transparency intact. Choose a background colour before converting to JPEG. The icon tool writes a transparent ICO; the rounded-corner tool writes transparent corners.</p>
-<p class="myth"><strong>Common misconception:</strong> transparency “automatically becomes white” in JPEG. It depends on the encoder and is often black.</p><h2>Tools on this site</h2><p><a href="/tools/icon-maker">ICO &amp; Favicon</a> · <a href="/tools/rounded">Rounded Corners</a> · <a href="/tools/blur">Border &amp; Padding</a></p><h2>Keep reading</h2><p><a href="/guides/remove-background">Clean transparent edges</a> · <a href="/guides/transparency-accident-report">Transparency accident report</a></p><h2>Related terms</h2><p><a href="/glossary/dpi-ppi">DPI and PPI</a> · <a href="/glossary/exif-gps">EXIF and GPS</a> · <a href="/glossary/icc-profile">ICC profiles</a> · <a href="/glossary/bit-depth">Bit depth</a></p><p style="margin-top:22px;"><a href="/glossary">← Back to the glossary</a></p>
+<h2>One pixel, both ways</h2>
+<p>Take a semi-transparent orange pixel: straight alpha stores it as R=200, G=100, B=50, A=128 (half opaque). Premultiplied storage multiplies the colour by the alpha first, giving roughly R=100, G=50, B=25, A=128. Compositing that pixel over white (255) gives 0.5 × 200 + 0.5 × 255 ≈ 228 for red; over black it gives 100. Both storage forms describe the same pixel — trouble starts only when software mixes them up, treating premultiplied values as straight (too dark) or multiplying a second time (darker still).</p>
+<h2>Where the grey halo comes from</h2>
+<p>Average two neighbouring pixels while shrinking: an opaque white pixel (255,255,255,255) and a fully transparent black pixel (0,0,0,0). Averaging the raw straight-alpha numbers gives (128,128,128,128) — a half-transparent grey that shows as a dirty edge on a white background. Averaging in premultiplied form gives the same stored numbers but they mean “white at 50% opacity”, which composites to clean white on white and mid-grey on black, exactly as a softened white edge should. That is why correct <a href="/tools/resize">image resizers</a> premultiply before filtering, and why transparent PNGs with black hidden in their invisible pixels are the ones that grow dark fringes in sloppy tools.</p>
+<p class="myth"><strong>Common misconception:</strong> transparency “automatically becomes white” in JPEG. It depends on the encoder and is often black.</p><h2>Tools on this site</h2><p><a href="/tools/icon-maker">ICO &amp; Favicon</a> · <a href="/tools/rounded">Rounded Corners</a> · <a href="/tools/blur">Border &amp; Padding</a></p><h2>Keep reading</h2><p><a href="/guides/remove-background">Clean transparent edges</a> · <a href="/guides/transparency-accident-report">Transparency accident report</a></p><h2>Related terms</h2><p><a href="/glossary/dpi-ppi">DPI and PPI</a> · <a href="/glossary/exif-gps">EXIF and GPS</a> · <a href="/glossary/colour-gamut-srgb">Colour gamut, sRGB and ICC</a> · <a href="/glossary/bit-depth">Bit depth</a></p><p style="margin-top:22px;"><a href="/glossary">← Back to the glossary</a></p>
 </div>
 </div>
 </section>

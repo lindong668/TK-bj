@@ -241,6 +241,16 @@
 <div class="faq-item"><h3>调坏了能撤销吗？</h3><p>能。所有操作都作用在图片副本上，原图没有被修改。直接把滑块调回 0 或重新上传即可。</p></div><div class="faq-item"><h3>伽马和亮度有什么区别？</h3><p>亮度是整体加减，容易让最亮和最暗的部分丢失细节；伽马是非线性的，主要提亮中间调，对高光和暗部影响小，处理发灰的照片更自然。</p></div><div class="faq-item"><h3>为什么锐化后噪点变多了？</h3><p>锐化放大的是像素间差异，噪点本身也是差异，所以会被一起放大。如果照片噪点多，建议先用「图片去噪」处理再锐化。</p></div><div class="faq-item"><h3>调色会损失画质吗？</h3><p>导出为 PNG 是无损的。但调色本身会改变像素值，过度调整（比如亮度拉满）会让细节不可逆地丢失，建议小幅度多次调整。</p></div>
 </div>
 <div class="content-block">
+<h2>三种常见照片的起步配方</h2>
+<table class="spec-table"><tbody>
+<tr><th>扫描合同、票据发灰</th><td>对比度先加一档、锐化 30–60，饱和度拉到 -100 去掉纸面黄斑。目标是文字笔画分明，印章的红色如果需要保留就别去饱和，改为只提对比度。</td></tr>
+<tr><th>逆光人像脸太暗</th><td>优先调伽马提亮中间调，而不是猛拉亮度——亮度会把窗外天空一起推到死白。伽马小步加，脸部够亮就停，饱和度最后微调，肤色最容易先失真。</td></tr>
+<tr><th>电商商品图偏色</th><td>先调色温把白底拉回中性（偏黄往冷调、偏蓝往暖调），再动饱和度；同一批商品图用同一组参数，店铺页面看起来才整齐。</td></tr>
+</tbody></table>
+<p>调的顺序也有讲究：噪点多的夜景先<a href="/zh/tools/denoise">去噪</a>再锐化，否则锐化会把噪点描得更粗；一次只动一个滑块、每次动一小档，比几个参数一起拉满更容易判断是哪一步出了问题。判断有没有调过头，看两个地方：白色区域是否还留有层次、黑色区域是否糊成一片，这两处先崩，说明对比度或亮度已经过量。</p>
+<p>导出前把成品和原图并排看十秒，眼睛适应了新颜色后往往判断偏乐观，隔一会儿再看更准。</p>
+</div>
+<div class="content-block">
 <h2>试试其它工具</h2>
 <div class="related-grid"><a class="related-card" href="/zh/tools/denoise"><span class="ricon">✨</span><span class="rname">图片去噪</span><span class="rdesc">消除噪点颗粒</span></a><a class="related-card" href="/zh/tools/restore"><span class="ricon">🕰️</span><span class="rname">老照片修复</span><span class="rdesc">自动修复泛黄旧照</span></a><a class="related-card" href="/zh/tools/mosaic"><span class="ricon">🔲</span><span class="rname">马赛克打码</span><span class="rdesc">遮挡隐私区域</span></a><a class="related-card" href="/zh/tools/crop"><span class="ricon">✂️</span><span class="rname">智能裁剪</span><span class="rdesc">按平台尺寸裁剪</span></a></div>
 </div>

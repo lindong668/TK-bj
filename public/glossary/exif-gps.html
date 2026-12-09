@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>EXIF and GPS explained | PicCalc</title>
-<meta content="Camera settings and location data written into the file — often surviving edits. A bilingual glossary entry with tools and further reading on PicCalc." name="description"/>
+<title>EXIF GPS location in photos: check before you share | PicCalc</title>
+<meta content="Before you send the original photo, check whether its EXIF block carries GPS coordinates — here is a one-minute self-check and what each decimal place reveals." name="description"/>
 <meta content="EXIF and GPS, image glossary, EXIF 与 GPS" name="keywords"/>
 <link href="https://piccalc.com/glossary/exif-gps" rel="canonical"/>
 <link rel="alternate" hreflang="en" href="https://piccalc.com/glossary/exif-gps"/>
@@ -15,12 +15,12 @@
 <meta content="PicCalc" property="og:site_name"/>
 <meta content="en_US" property="og:locale"/>
 <meta content="zh_CN" property="og:locale:alternate"/>
-<meta content="EXIF and GPS explained | PicCalc" property="og:title"/>
-<meta content="Camera settings and location data written into the file — often surviving edits. A bilingual glossary entry with tools and further reading on PicCalc." property="og:description"/>
+<meta content="EXIF GPS location in photos: check before you share | PicCalc" property="og:title"/>
+<meta content="Before you send the original photo, check whether its EXIF block carries GPS coordinates — here is a one-minute self-check and what each decimal place reveals." property="og:description"/>
 <meta content="https://piccalc.com/glossary/exif-gps" property="og:url"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="EXIF and GPS explained | PicCalc" name="twitter:title"/>
-<meta content="Camera settings and location data written into the file — often surviving edits. A bilingual glossary entry with tools and further reading on PicCalc." name="twitter:description"/>
+<meta content="EXIF GPS location in photos: check before you share | PicCalc" name="twitter:title"/>
+<meta content="Before you send the original photo, check whether its EXIF block carries GPS coordinates — here is a one-minute self-check and what each decimal place reveals." name="twitter:description"/>
 
 
 <link href="/favicon.ico" rel="icon" sizes="any"/>
@@ -69,12 +69,30 @@
 <div class="container">
 <div style="max-width:900px;margin:0 auto;">
 <div class="guide-top"><a class="guide-back" href="/">← Back to home</a><span class="guide-crumb"><a href="/" style="color:var(--text-muted);">Home</a><span>› <a href="/reference" style="color:var(--text-muted);">Reference</a> › EXIF and GPS</span></span></div>
-<h1>EXIF and GPS</h1>
-<div class="guide-lead">Camera settings and location data written into the file — often surviving edits.</div>
+<h1>EXIF and GPS: does your photo reveal its location?</h1>
+<div class="guide-lead">Before you send the original photo, check whether its EXIF block carries GPS coordinates — here is a one-minute self-check and what each decimal place reveals.</div>
 <p class="gloss-def">Camera settings and location data written into the file — often surviving edits.</p><p><strong>EXIF</strong> stores camera model, aperture, shutter speed, ISO and capture time. Phones also write GPS latitude, longitude, altitude and direction. The block travels inside JPEG, TIFF and HEIC files; PNG stores no EXIF by default. Cropping, compressing or converting does not necessarily remove it.</p>
 <p>It matters when you send an original to a group chat, post a photo on a forum, or sell a camera. Reading the file's “properties” is not always enough — use a viewer that lists the tags.</p>
 <p>Our <a href="/tools/exif">EXIF Viewer &amp; Cleaner</a> parses the file in the browser, lists the entries, and re-encodes an export without them. Stripping is irreversible, so keep the original.</p>
-<p class="myth"><strong>Common misconception:</strong> social platforms always strip metadata. Policies differ and change; do not rely on them for originals.</p><h2>Tools on this site</h2><p><a href="/tools/exif">EXIF Viewer</a> · <a href="/tools/convert">Convert Format</a></p><h2>Keep reading</h2><p><a href="/guides/metadata-trail">Metadata trail</a> · <a href="/guides/exif-privacy">EXIF privacy</a></p><h2>Related terms</h2><p><a href="/glossary/dpi-ppi">DPI and PPI</a> · <a href="/glossary/icc-profile">ICC profiles</a> · <a href="/glossary/alpha-premultiplied">Alpha and premultiplied alpha</a> · <a href="/glossary/bit-depth">Bit depth</a></p><p style="margin-top:22px;"><a href="/glossary">← Back to the glossary</a></p>
+<h2>Before you send the original: a 1-minute check</h2>
+<ol>
+<li><strong>Decide if the recipient needs the original at all.</strong> A resized copy usually carries the same picture with less metadata risk — but resizing alone does not guarantee the tags are gone.</li>
+<li><strong>Open the exact file you are about to send</strong> in an EXIF viewer and look for GPS latitude/longitude, capture time, and device model. Check the copy, not the photo in your gallery — edits and exports create new files.</li>
+<li><strong>If location is present and unwanted, export a cleaned copy</strong> and re-check that copy before sending. Keep the untouched original for yourself; stripping cannot be undone.</li>
+<li><strong>Test the route once.</strong> Send a photo with known GPS data to yourself through the app or site you plan to use, download what arrives, and inspect it. That tells you what that route does today, instead of trusting a general claim about platforms.</li>
+</ol>
+<h2>How much location do the decimals reveal?</h2>
+<p>One degree of latitude is roughly 111 km, so each extra decimal place narrows the position about tenfold:</p>
+<div class="table-wrap"><table class="spec">
+<tr><th>Coordinates shown</th><th>Latitude step</th><th>Roughly</th></tr>
+<tr><td>51.5</td><td>0.1°</td><td>11 km — a city district</td></tr>
+<tr><td>51.50</td><td>0.01°</td><td>1.1 km — a neighbourhood</td></tr>
+<tr><td>51.507</td><td>0.001°</td><td>111 m — a street</td></tr>
+<tr><td>51.5074</td><td>0.0001°</td><td>11 m — a building</td></tr>
+<tr><td>51.50740</td><td>0.00001°</td><td>1.1 m — a doorway</td></tr>
+</table></div>
+<p>Longitude steps shrink by the cosine of the latitude, so they are smaller away from the equator. Note the stored precision is not the same as accuracy: a phone fix can be off by metres even when it writes six decimal places. Either way, five or more decimals in a file you share publicly is effectively an address, not a vague region.</p>
+<p class="myth"><strong>Common misconception:</strong> social platforms always strip metadata. Policies differ and change; do not rely on them for originals.</p><h2>Tools on this site</h2><p><a href="/tools/exif">EXIF Viewer</a> · <a href="/tools/convert">Convert Format</a></p><h2>Keep reading</h2><p><a href="/guides/metadata-trail">Metadata trail</a> · <a href="/guides/exif-privacy">EXIF privacy</a></p><h2>Related terms</h2><p><a href="/glossary/dpi-ppi">DPI and PPI</a> · <a href="/glossary/colour-gamut-srgb">Colour gamut, sRGB and ICC</a> · <a href="/glossary/alpha-premultiplied">Alpha and premultiplied alpha</a> · <a href="/glossary/bit-depth">Bit depth</a></p><p style="margin-top:22px;"><a href="/glossary">← Back to the glossary</a></p>
 </div>
 </div>
 </section>

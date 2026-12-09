@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Base64 图片：什么时候该用 Data URL（什么时候不该用）</title>
+<title>图片转 Base64 与 Base64 转图片：Data URL 该不该用</title>
 <meta content="Base64 把图片变成可粘贴进 HTML 或 CSS 的纯文本。了解 Data URL 何时有用、为什么体积会增加约 33%，以及更合适的替代方案。" name="description"/>
 <meta content="Base64 图片, Data URL, 图片转 Base64, 前端内联图片" name="keywords"/>
 <link href="https://piccalc.com/zh/guides/base64-image" rel="canonical"/>
@@ -12,18 +12,18 @@
 <meta content="PicCalc" property="og:site_name"/>
 <meta content="zh_CN" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
-<meta content="Base64 图片：什么时候该用 Data URL（什么时候不该用） | PicCalc" property="og:title"/>
+<meta content="图片转 Base64 与 Base64 转图片：Data URL 该不该用 | PicCalc" property="og:title"/>
 <meta content="Base64 把图片变成可粘贴进 HTML 或 CSS 的纯文本。了解 Data URL 何时有用、为什么体积会增加约 33%，以及更合适的替代方案。" property="og:description"/>
 <meta content="https://piccalc.com/zh/guides/base64-image" property="og:url"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Base64 图片：什么时候该用 Data URL（什么时候不该用） | PicCalc" name="twitter:title"/>
+<meta content="图片转 Base64 与 Base64 转图片：Data URL 该不该用 | PicCalc" name="twitter:title"/>
 <meta content="Base64 把图片变成可粘贴进 HTML 或 CSS 的纯文本。了解 Data URL 何时有用、为什么体积会增加约 33%，以及更合适的替代方案。" name="twitter:description"/>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Article",
-      "headline": "Base64 图片：什么时候该用 Data URL（什么时候不该用）",
+      "headline": "图片转 Base64 与 Base64 转图片：Data URL 该不该用",
       "description": "Base64 把图片变成可粘贴进 HTML 或 CSS 的纯文本。了解 Data URL 何时有用、为什么体积会增加约 33%，以及更合适的替代方案。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-10-22",
@@ -153,8 +153,8 @@
 <div class="guide-top"><a class="guide-back" href="/zh/">← 返回首页</a><div class="crumb"><a href="/zh/">首页</a> <a href="/zh/">图片指南</a> Base64 图片</div></div>
 
 <div>
-<h1>Base64 图片：什么时候该用内嵌，什么时候不该用</h1>
-<div class="lead">Base64 把图片变成一串普通文本，可以直接粘进 HTML 或 CSS。它能省掉一次网络请求，但也会让文件体积增大约三分之一。本文讲清它到底做了什么、什么情况下真的有用、什么情况下反而在拖累页面。</div>
+<h1>图片转 Base64 与 Base64 转图片：什么时候该用内嵌</h1>
+<div class="lead">图片转 Base64 是把图片变成一串普通文本、可以直接粘进 HTML 或 CSS；Base64 转图片则是把接口或配置里拿到的编码还原成图片文件。它能省掉一次网络请求，但也会让文件体积增大约三分之一。本文讲清它到底做了什么、什么情况下真的有用、什么情况下反而在拖累页面。</div>
 <div class="content-block">
 <h2>Base64 图片到底是什么</h2>
 <p><strong>Base64 图片不是一种新的图片格式</strong>。图片本身仍然是 PNG、JPG 或 WebP —— Base64 只是一种把字节写成 64 个安全字符的编码方式，目的是让二进制数据能待在纯文本文件里。</p>
@@ -209,6 +209,10 @@
 </ul>
 </div>
 <div class="content-block">
+<h2>Base64 转图片失败时，先看字符串的开头</h2>
+<p>从接口、日志或配置文件里拿到的编码还原不出图片，多数不是数据坏了，而是格式对不上。编码开头几个字符就能判断原图类型：<code>iVBORw0</code> 开头是 PNG，<code>/9j/</code> 开头是 JPG，<code>R0lGOD</code> 开头是 GIF，<code>UklGR</code> 开头多半是 WebP。把它们粘进<a href="/zh/tools/base64">Base64 转换工具</a>时，前缀里的 MIME 类型应与之对应，写错时部分浏览器会拒绝显示。</p>
+<p>另外两种常见情况：一是 URL 安全变体，字符串里用 <code>-</code> 和 <code>_</code> 代替了标准的 <code>+</code> 和 <code>/</code>，直接粘贴可能解不出来，需要先换回标准字符；二是末尾的 <code>=</code> 填充被截断或字符串中途被换行、空格打断，补齐连续字符串再试。还原成功后先核对图片尺寸和内容是否完整，再下载使用，不要只看预览框里有图就当作无损还原。</p>
+<p>把编码贴进代码前先在工具里还原验证一次，确认无误再提交，省得上线后才发现字符串被截断。</p>
 <h2>关于 Base64 图片的常见问题</h2>
 <div class="faq-item">
 <div class="faq-question">Base64 图片和 PNG、JPG 是不同格式吗？</div>

@@ -13,7 +13,7 @@
 <meta content="https://piccalc.com/og-v2.png" name="twitter:image"/>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>老照片修复 — 自动色阶与降噪</title>
+<title>老照片修复 — 泛黄褪色照片自动校正</title>
 <meta content="用自动色阶、保留边缘的降噪与 USM 锐化，改善发灰、泛黄或发平的老照片与扫描件。" name="description"/>
 <meta content="老照片修复, 自动色阶, 泛黄照片, 扫描件增强" name="keywords"/>
 <link href="https://piccalc.com/zh/tools/restore" rel="canonical"/>
@@ -22,11 +22,11 @@
 <meta content="PicCalc" property="og:site_name"/>
 <meta content="zh_CN" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
-<meta content="老照片修复 — 自动色阶与降噪 | PicCalc" property="og:title"/>
+<meta content="老照片修复 — 泛黄褪色照片自动校正 | PicCalc" property="og:title"/>
 <meta content="用自动色阶、保留边缘的降噪与 USM 锐化，改善发灰、泛黄或发平的老照片与扫描件。" property="og:description"/>
 <meta content="https://piccalc.com/zh/tools/restore" property="og:url"/>
 
-<meta content="老照片修复 — 自动色阶与降噪 | PicCalc" name="twitter:title"/>
+<meta content="老照片修复 — 泛黄褪色照片自动校正 | PicCalc" name="twitter:title"/>
 <meta content="用自动色阶、保留边缘的降噪与 USM 锐化，改善发灰、泛黄或发平的老照片与扫描件。" name="twitter:description"/>
 <link href="/assets/css/style.css?v=20261111g" rel="stylesheet"/>
 <style>.content-section{padding:48px 0;background:transparent;border-top:1px solid var(--border)}
@@ -214,6 +214,11 @@
 <div class="content-block">
 <h2>关于老照片修复的常见问题</h2>
 <div class="faq-item"><h3>能修复破损、折痕吗？</h3><p>不能。本工具只做色彩与清晰度的数字增强，无法去除物理破损、折痕、污渍或补全缺失部分，那需要人工精修。</p></div><div class="faq-item"><h3>能给黑白照片上色吗？</h3><p>不能。自动上色需要 AI 模型判断物体应有的颜色，本工具是纯算法处理，不涉及内容理解，不会凭空添加颜色。</p></div><div class="faq-item"><h3>修复后感觉太浓艳了怎么办？</h3><p>可以把「自动色阶校正」关掉，只保留去噪和锐化。也可先用「调色增强」手动微调饱和度到满意。</p></div><div class="faq-item"><h3>扫描分辨率多少合适？</h3><p>建议扫描时用 300–600 dpi。分辨率太低的话，修复只能改善色彩，无法增加真实细节。</p></div>
+</div>
+<div class="content-block">
+<h2>翻拍和扫描时先把源头做对，修复才有东西可救</h2>
+<p>给长辈翻新合影、把旧证件照或档案扫描留存时，修复效果一半取决于输入。扫描优先于手机翻拍：擦净扫描玻璃，照片摆正，用 300 dpi 扫日常留存、600 dpi 扫准备放大打印的。一张 8.9 × 12.7 cm（5 寸）的照片按 600 dpi 扫，像素约为 8.9 ÷ 2.54 × 600 ≈ 2102、12.7 ÷ 2.54 × 600 = 3000，正好顶到本页单边 3000 像素的上限；再高的 dpi 只会让文件变大，进工具后仍会被缩小。</p>
+<p>只能翻拍时，关掉闪光灯、让光线从两侧均匀打过来，避免相纸反光形成一块死白——那块区域没有像素信息，自动色阶也补不回来。参数可以这样起步：整体发灰发黄就开自动色阶、去噪 2、锐化 30 左右；颗粒很重先把去噪提到 3–4、锐化压低，否则锐化会把颗粒一起描粗；原本对比就正常、只是偏软的照片，关掉自动色阶只留轻微锐化，避免白衬衫和黑头发被拉伸到失去层次。修复后把原扫描件和成品都留一份，成品适合分享和打印，原件才是日后重新处理时唯一的依据。</p>
 </div>
 <div class="content-block">
 <h2>试试其它工具</h2>

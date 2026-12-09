@@ -223,6 +223,13 @@
 <div class="faq-item"><h3>马赛克能被还原吗？</h3><p>不能。马赛克把像素做了平均，原始信息已经丢失。但要注意：块太小时仍可能辨认，遮挡车牌建议块大小 20 以上。</p></div><div class="faq-item"><h3>为什么画框没反应？</h3><p>请先确认已选中「仅框选区域」单选框，然后在原图上按住鼠标左键拖动。画完会显示红色虚线框，可画多个。</p></div><div class="faq-item"><h3>能遮挡视频吗？</h3><p>当前版本只处理静态图片。视频需要先截取成图片逐帧处理，或用专业视频软件。</p></div><div class="faq-item"><h3>打码后图片会变大吗？</h3><p>不会明显变大。马赛克区域的色彩变简单后，PNG 压缩率通常还会提高，文件往往比原图更小。</p></div>
 </div>
 <div class="content-block">
+<h2>块大小要按被遮物体的宽度来定</h2>
+<p>同一个块大小，遮不同宽度的东西效果完全不同。车牌在画面里占 200 像素宽时，块大小 20 会把它切成约 10 列色块，字符轮廓基本散掉；车牌只占 80 像素时，同样 20 的块只剩 4 列，看似遮得更狠，但如果块太小（比如 4），80 像素会被切成 20 列，笔画走向仍可能被猜出来。实用的判断是：块大小至少达到被遮区域宽度的八分之一左右，再放大到 100% 亲眼确认认不出。</p>
+<p>快递单、聊天截图要遮的不止姓名电话：运单号条码、二维码、头像昵称、收货地址、订单时间都可能定位到人，建议逐项框选，宁可多框一圈。也要说清边界：马赛克是遮蔽不是销毁，身份证号、银行卡号这类高敏感信息，最稳妥的是先<a href="/zh/tools/crop">裁掉</a>那部分画面或干脆不发；非发不可时遮完再清一次<a href="/zh/tools/exif">EXIF 定位</a>，并检查缩略图里是否还看得清。</p>
+<p>框选时把阴影和反光里的人脸、车牌也算进去，玻璃和镜面里的倒影同样能辨认。</p>
+<p>打码后把图片缩小到聊天列表的尺寸再看一遍，小图下仍能认出的轮廓在大图下只会更清楚。</p>
+</div>
+<div class="content-block">
 <h2>试试其它工具</h2>
 <div class="related-grid"><a class="related-card" href="/zh/tools/image-annotate"><span class="ricon">✏️</span><span class="rname"><span>图片标注</span></span></a><a class="related-card" href="/zh/tools/watermark"><span class="ricon">💧</span><span class="rname">图片加水印</span><span class="rdesc">加水印防盗</span></a><a class="related-card" href="/zh/tools/crop"><span class="ricon">✂️</span><span class="rname">智能裁剪</span><span class="rdesc">按平台尺寸裁剪</span></a><a class="related-card" href="/zh/tools/stitch"><span class="ricon">🖼️</span><span class="rname">图片拼接</span><span class="rdesc">多图合成一张</span></a></div>
 </div>

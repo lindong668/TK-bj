@@ -182,7 +182,7 @@
 <section class="content-section">
 <div class="container">
 <div class="content-block">
-<h1 style="font-size:clamp(24px,4vw,34px);font-weight:800;margin-bottom:6px;">常见问题</h1>
+<h1 style="font-size:clamp(24px,4vw,34px);font-weight:800;margin-bottom:6px;">PicCalc 常见问题：上传、格式与尺寸限制</h1>
 </div>
 <div class="content-block">
 <h2>关于使用</h2>
@@ -246,6 +246,30 @@
 <div class="faq-item">
 <div class="faq-question">关掉页面后还能找回处理结果吗？</div>
 <div class="faq-answer">不能。结果只存在当前标签页的内存里，关闭或刷新即清空，我们没有服务器副本可以恢复。满意后请立即下载到本地。</div>
+</div>
+<div class="faq-item">
+<div class="faq-question">报名系统说照片不合格，尺寸和 KB 到底先改哪个？</div>
+<div class="faq-answer">先改像素尺寸，再压 KB。顺序反了——先把质量压得很低、再缩尺寸——文字会糊成一片还未必达标。做法：用裁剪或尺寸调整到系统要求的像素（例如 295×413），再用图片压缩小步调质量，每导出一次看一眼文件大小。细节见<a href="/zh/guides/compress-to-size">压缩到指定 KB</a>。</div>
+</div>
+<div class="faq-item">
+<div class="faq-question">本站能给证件照换底色、排版打印吗？</div>
+<div class="faq-answer">不能。本站不做自动抠图、换底色和一寸/二寸排版模板，相关页面只负责把画面摆正、按像素裁准。需要蓝底、白底规格照，请先准备好底色正确的原图，再在这里裁到标准像素并压到系统要求的 KB。</div>
+</div>
+<div class="faq-item">
+<div class="faq-question">透明 PNG 发到公众号或微信里变黑了，是图坏了吗？</div>
+<div class="faq-answer">多半没坏，是中间环节把透明通道压平到了黑底上：转成 JPG、查看器自带底色、聊天软件转码都可能。先在电脑上把原图放在浅色和深色背景上各看一遍确认原图正常，再去<a href="/zh/guides/transparency-accident-report">透明 PNG 事故报告</a>对号入座是哪一种失效。</div>
+</div>
+<div class="faq-item">
+<div class="faq-question">打印店要 300 dpi，我把 DPI 改成 300 就行吗？</div>
+<div class="faq-answer">不行。DPI 只是打印尺寸的说明，不产生细节：1000 像素宽的图印 10 英寸宽，真实分辨率就是 100 dpi，改数字只改建议打印尺寸。先算像素宽除以打印宽度（英寸），不够的话放大只能让画面平滑，变不出拍摄时没有的细节。</div>
+</div>
+<div class="faq-item">
+<div class="faq-question">二维码印出来扫不出来，问题通常出在哪？</div>
+<div class="faq-answer">最常见是四周留白（静区）被裁掉、前景与背景对比度不够，或中间 Logo 太大遮住了定位区。生成时选 M 级纠错、保留完整留白、短链接优先，打印前先用手机在实际距离扫一遍。原理见<a href="/zh/guides/qr-code-error-correction">二维码纠错指南</a>。</div>
+</div>
+<div class="faq-item">
+<div class="faq-question">处理结果可以商用吗？</div>
+<div class="faq-answer">本站不加水印，也不主张对你的输出结果的任何权利。但能不能商用取决于你对原图的权利：自己拍的、已授权的可以用；把他人的图片拿来处理，并不会把对方的权利转给你。</div>
 </div>
 </div>
 </div>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>EXIF 数据：照片里的定位隐私风险</title>
+<title>照片 EXIF 定位隐私：怎么查看与清除 | PicCalc</title>
 <meta content="EXIF 会记录哪些信息、哪些分享方式会泄露位置、如何查看元数据，以及发布照片前如何彻底清除。" name="description"/>
 <meta content="EXIF, 照片定位, GPS 元数据, 清除 EXIF, 照片隐私" name="keywords"/>
 <link href="https://piccalc.com/zh/guides/exif-privacy" rel="canonical"/>
@@ -12,18 +12,18 @@
 <meta content="PicCalc" property="og:site_name"/>
 <meta content="zh_CN" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
-<meta content="EXIF 数据：照片里的定位隐私风险 | PicCalc" property="og:title"/>
+<meta content="照片 EXIF 定位隐私：怎么查看与清除 | PicCalc | PicCalc" property="og:title"/>
 <meta content="EXIF 会记录哪些信息、哪些分享方式会泄露位置、如何查看元数据，以及发布照片前如何彻底清除。" property="og:description"/>
 <meta content="https://piccalc.com/zh/guides/exif-privacy" property="og:url"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="EXIF 数据：照片里的定位隐私风险 | PicCalc" name="twitter:title"/>
+<meta content="照片 EXIF 定位隐私：怎么查看与清除 | PicCalc | PicCalc" name="twitter:title"/>
 <meta content="EXIF 会记录哪些信息、哪些分享方式会泄露位置、如何查看元数据，以及发布照片前如何彻底清除。" name="twitter:description"/>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Article",
-      "headline": "EXIF 数据：照片里的定位隐私风险",
+      "headline": "照片 EXIF 定位隐私：怎么查看与清除 | PicCalc",
       "description": "EXIF 会记录哪些信息、哪些分享方式会泄露位置、如何查看元数据，以及发布照片前如何彻底清除。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-10-22",
@@ -226,6 +226,11 @@
 </ul>
 </div>
 <div class="content-block">
+<h2>一张照片的时间加地点，能拼出什么</h2>
+<p>单张照片的 GPS 只是暴露一个点，连续几张带定位和时间的照片暴露的是规律：工作日早上在同一个小区、九点出现在写字楼、周末出现在某个培训机构附近，通勤路线、住址、单位和孩子的活动地点就这样被拼出来了。这也是为什么发图前清 EXIF 不只是防“被定位到家”，更是防行踪被归纳。</p>
+<p>落到操作上分三层：源头层，在手机相机设置里关掉位置写入，日常拍照不再生成 GPS，需要记录旅行轨迹时再临时打开；发送层，区分“图片消息”和“文件发送”——前者通常被平台压缩并剥离元数据，后者把原文件原样送到对方手里，邮件附件和网盘分享同理；验收层，清除后把成品重新放进<a href="/zh/tools/exif">EXIF 查看工具</a>读一次，确认定位、时间、设备字段确实为空，再发出去。给家人转发照片时也一样，你转发的可能是对方的住址。</p>
+<p>旧照片批量分享前同样要查，几年前的原图里定位字段往往比新照片更全。</p>
+<p>云相册的分享链接也要留意，链接指向的往往是原文件，EXIF 会随下载一起到对方手里。</p>
 <h2>关于 EXIF 的常见问题</h2>
 <div class="faq-list">
 <div class="faq-item">

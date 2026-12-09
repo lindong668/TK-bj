@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Colour gamut and sRGB explained | PicCalc</title>
-<meta content="Why the same file looks different on two screens, and why sRGB is the web default. A bilingual glossary entry with tools and further reading on PicCalc." name="description"/>
+<title>Colour gamut, sRGB, P3 and ICC profiles explained | PicCalc</title>
+<meta content="Why the same photo looks dull on one screen and oversaturated on another: gamut versus ICC label, assigning versus converting, and what to deliver for web, P3 and print." name="description"/>
 <meta content="Colour gamut and sRGB, image glossary, 色域与 sRGB" name="keywords"/>
 <link href="https://piccalc.com/glossary/colour-gamut-srgb" rel="canonical"/>
 <link rel="alternate" hreflang="en" href="https://piccalc.com/glossary/colour-gamut-srgb"/>
@@ -15,12 +15,12 @@
 <meta content="PicCalc" property="og:site_name"/>
 <meta content="en_US" property="og:locale"/>
 <meta content="zh_CN" property="og:locale:alternate"/>
-<meta content="Colour gamut and sRGB explained | PicCalc" property="og:title"/>
-<meta content="Why the same file looks different on two screens, and why sRGB is the web default. A bilingual glossary entry with tools and further reading on PicCalc." property="og:description"/>
+<meta content="Colour gamut, sRGB, P3 and ICC profiles explained | PicCalc" property="og:title"/>
+<meta content="Why the same photo looks dull on one screen and oversaturated on another: gamut versus ICC label, assigning versus converting, and what to deliver for web, P3 and print." property="og:description"/>
 <meta content="https://piccalc.com/glossary/colour-gamut-srgb" property="og:url"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Colour gamut and sRGB explained | PicCalc" name="twitter:title"/>
-<meta content="Why the same file looks different on two screens, and why sRGB is the web default. A bilingual glossary entry with tools and further reading on PicCalc." name="twitter:description"/>
+<meta content="Colour gamut, sRGB, P3 and ICC profiles explained | PicCalc" name="twitter:title"/>
+<meta content="Why the same photo looks dull on one screen and oversaturated on another: gamut versus ICC label, assigning versus converting, and what to deliver for web, P3 and print." name="twitter:description"/>
 
 
 <link href="/favicon.ico" rel="icon" sizes="any"/>
@@ -69,12 +69,25 @@
 <div class="container">
 <div style="max-width:900px;margin:0 auto;">
 <div class="guide-top"><a class="guide-back" href="/">← Back to home</a><span class="guide-crumb"><a href="/" style="color:var(--text-muted);">Home</a><span>› <a href="/reference" style="color:var(--text-muted);">Reference</a> › Colour gamut and sRGB</span></span></div>
-<h1>Colour gamut and sRGB</h1>
-<div class="guide-lead">Why the same file looks different on two screens, and why sRGB is the web default.</div>
-<p class="gloss-def">Why the same file looks different on two screens, and why sRGB is the web default.</p><p>A <strong>gamut</strong> is the range of colours a device or colour space can represent. sRGB is narrow but universal; Display P3 is wider and shows more saturated greens and reds. A wide-gamut file shown by sRGB-only software looks oversaturated; the reverse looks dull.</p>
+<h1>Colour gamut, sRGB and ICC profiles</h1>
+<div class="guide-lead">Why the same photo looks dull on one screen and oversaturated on another: gamut versus ICC label, assigning versus converting, and what to deliver for web, P3 and print.</div>
+<p class="gloss-def">A gamut is the range of colours a space can represent; an ICC profile is the label that says which range a file’s numbers belong to.</p><p>A <strong>gamut</strong> is the range of colours a device or colour space can represent. sRGB is narrow but universal; Display P3 is wider and shows more saturated greens and reds. A wide-gamut file whose profile is ignored and read as sRGB looks duller than intended; sRGB numbers shown raw on a wide-gamut screen look oversaturated.</p>
 <p>You meet it with P3 phone photos uploaded to a website, fluorescent design colours that cannot be printed, or two laptops showing the same file differently.</p>
 <p>Our tools process and export in sRGB, which suits the web, social media and office documents. For print or wide-gamut delivery, finish colour management in a professional editor.</p>
-<p class="myth"><strong>Common misconception:</strong> a wider gamut is always better. On the web, colours outside sRGB simply disappear on many devices.</p><h2>Tools on this site</h2><p><a href="/tools/filter">Photo Filters</a> · <a href="/tools/adjust">Colour Adjust</a></p><h2>Keep reading</h2><p><a href="/guides/image-formats">Image formats</a> · <a href="/guides/colour-palette-from-photo">Palette from a photo</a></p><h2>Related terms</h2><p><a href="/glossary/dpi-ppi">DPI and PPI</a> · <a href="/glossary/exif-gps">EXIF and GPS</a> · <a href="/glossary/icc-profile">ICC profiles</a> · <a href="/glossary/alpha-premultiplied">Alpha and premultiplied alpha</a></p><p style="margin-top:22px;"><a href="/glossary">← Back to the glossary</a></p>
+<h2>Gamut versus ICC profile: the range and the label</h2>
+<p>These two get conflated constantly, so separate them. The <strong>gamut</strong> is the set of colours a space can represent at all — sRGB is a smaller set, Display P3 and Adobe RGB are larger ones, and a CMYK press gamut is a different shape again, strong in some cyans and weak in saturated blues and greens. An <strong>ICC profile</strong> is the label attached to a file that says which set its numbers belong to and how to map them to real colours. The same triplet, say RGB 255,0,0, is a different physical red in sRGB than in P3; the profile is what tells software which red you meant.</p>
+<p>That leads to the distinction that actually bites people: <strong>assigning</strong> a profile versus <strong>converting</strong> to one. Assigning keeps every number and changes the interpretation, so colours visibly shift — it is only correct when the label was wrong or missing. Converting rewrites the numbers so the appearance stays as close as possible in the new space, clipping colours the destination cannot represent. Adding an sRGB tag to a P3 file without converting is assigning, and it changes how the picture looks.</p>
+<h2>What to deliver where</h2>
+<div class="table-wrap"><table class="spec">
+<tr><th>Destination</th><th>Deliver</th><th>Why</th></tr>
+<tr><td>Web, social, office documents</td><td>sRGB</td><td>Every browser and screen handles it; untagged files are assumed to be sRGB anyway.</td></tr>
+<tr><td>Wide-gamut displays, photo platforms that honour profiles</td><td>Display P3 with the profile embedded</td><td>Keeps saturated reds and greens — but only if the whole chain respects the tag.</td></tr>
+<tr><td>Print</td><td>Whatever the printer asks for, often their CMYK profile</td><td>CMYK is not one gamut; it depends on press, ink and paper, so the printer's profile is the target.</td></tr>
+</table></div>
+<h2>When software ignores the label</h2>
+<p>If a P3 file is opened by software that ignores its profile and treats the numbers as sRGB, the picture looks duller than intended: the numbers described vivid P3 colours, but they get displayed as the tamer sRGB colours with the same values. The reverse mistake — sRGB numbers pushed raw onto a wide-gamut screen with no colour management — looks oversaturated, with reds and greens pushed too far. Neither file is broken; the interpretation is. This is also why a design can look vivid on one laptop and grey on another while both open the identical file.</p>
+<p>For this site's tools the practical answer stays sRGB in and sRGB out, with no custom profile embedded, because the web assumes sRGB by default. Keep a P3 or CMYK master in your editor if you need one, and export an sRGB copy for upload — for example through <a href="/tools/convert">format conversion</a> — rather than letting each platform guess.</p>
+<p class="myth"><strong>Common misconception:</strong> a wider gamut is always better. On the web, colours outside sRGB simply disappear on many devices.</p><h2>Tools on this site</h2><p><a href="/tools/filter">Photo Filters</a> · <a href="/tools/adjust">Colour Adjust</a></p><h2>Keep reading</h2><p><a href="/guides/image-formats">Image formats</a> · <a href="/guides/colour-palette-from-photo">Palette from a photo</a></p><h2>Related terms</h2><p><a href="/glossary/dpi-ppi">DPI and PPI</a> · <a href="/glossary/exif-gps">EXIF and GPS</a> · <a href="/glossary/bit-depth">Bit depth</a> · <a href="/glossary/alpha-premultiplied">Alpha and premultiplied alpha</a></p><p style="margin-top:22px;"><a href="/glossary">← Back to the glossary</a></p>
 </div>
 </div>
 </section>

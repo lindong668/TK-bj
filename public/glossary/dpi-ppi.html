@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>DPI and PPI explained | PicCalc</title>
-<meta content="Print dot density versus image pixel density — and why pixels are what matter. A bilingual glossary entry with tools and further reading on PicCalc." name="description"/>
+<title>DPI vs PPI: how many pixels do you need to print? | PicCalc</title>
+<meta content="Asked for “300 DPI”? Work out the pixels you actually need for a 6×4 print, a full A4 page and a 295×413 ID photo — and why changing the DPI tag alone does nothing." name="description"/>
 <meta content="DPI and PPI, image glossary, DPI 与 PPI" name="keywords"/>
 <link href="https://piccalc.com/glossary/dpi-ppi" rel="canonical"/>
 <link rel="alternate" hreflang="en" href="https://piccalc.com/glossary/dpi-ppi"/>
@@ -15,12 +15,12 @@
 <meta content="PicCalc" property="og:site_name"/>
 <meta content="en_US" property="og:locale"/>
 <meta content="zh_CN" property="og:locale:alternate"/>
-<meta content="DPI and PPI explained | PicCalc" property="og:title"/>
-<meta content="Print dot density versus image pixel density — and why pixels are what matter. A bilingual glossary entry with tools and further reading on PicCalc." property="og:description"/>
+<meta content="DPI vs PPI: how many pixels do you need to print? | PicCalc" property="og:title"/>
+<meta content="Asked for “300 DPI”? Work out the pixels you actually need for a 6×4 print, a full A4 page and a 295×413 ID photo — and why changing the DPI tag alone does nothing." property="og:description"/>
 <meta content="https://piccalc.com/glossary/dpi-ppi" property="og:url"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="DPI and PPI explained | PicCalc" name="twitter:title"/>
-<meta content="Print dot density versus image pixel density — and why pixels are what matter. A bilingual glossary entry with tools and further reading on PicCalc." name="twitter:description"/>
+<meta content="DPI vs PPI: how many pixels do you need to print? | PicCalc" name="twitter:title"/>
+<meta content="Asked for “300 DPI”? Work out the pixels you actually need for a 6×4 print, a full A4 page and a 295×413 ID photo — and why changing the DPI tag alone does nothing." name="twitter:description"/>
 
 
 <link href="/favicon.ico" rel="icon" sizes="any"/>
@@ -69,12 +69,25 @@
 <div class="container">
 <div style="max-width:900px;margin:0 auto;">
 <div class="guide-top"><a class="guide-back" href="/">← Back to home</a><span class="guide-crumb"><a href="/" style="color:var(--text-muted);">Home</a><span>› <a href="/reference" style="color:var(--text-muted);">Reference</a> › DPI and PPI</span></span></div>
-<h1>DPI and PPI</h1>
-<div class="guide-lead">Print dot density versus image pixel density — and why pixels are what matter.</div>
+<h1>DPI vs PPI: pixels needed for print</h1>
+<div class="guide-lead">Asked for “300 DPI”? Work out the pixels you actually need for a 6×4 print, a full A4 page and a 295×413 ID photo — and why changing the DPI tag alone does nothing.</div>
 <p class="gloss-def">Print dot density versus image pixel density — and why pixels are what matter.</p><p><strong>DPI</strong> (dots per inch) describes how many ink dots a printer places in an inch. <strong>PPI</strong> (pixels per inch) describes how many image pixels sit in an inch. A 3000×2000 file tagged 72 DPI and the same file tagged 300 DPI contain exactly the same pixels; only the physical print size changes — about 105.8 cm wide at 72 DPI versus 25.4 cm at 300 DPI.</p>
 <p>You meet this when a print shop asks for “300 DPI”, a form asks for “295×413 px”, or an image jumps in size inside Word. To check whether a file is enough, multiply the target print size in inches by the target PPI: a 6-inch print at 300 PPI needs 1800 px of width.</p>
 <p>On this site, <a href="/tools/resize">Resize Image</a> changes pixels, <a href="/tools/id-photo">Rotate &amp; Flip</a> and <a href="/tools/crop">crop</a> cut to pixel sizes, and <a href="/tools/to-pdf">Images to PDF</a> lays pages out at A4. None of them invents detail.</p>
-<p class="myth"><strong>Common misconception:</strong> raising the DPI number from 72 to 300 does not sharpen anything; it only makes the image smaller in layout software.</p><h2>Tools on this site</h2><p><a href="/tools/resize">Resize Image</a> · <a href="/tools/id-photo">Rotate &amp; Flip</a> · <a href="/tools/to-pdf">Images to PDF</a></p><h2>Keep reading</h2><p><a href="/guides/resolution-dpi">Resolution and DPI</a> · <a href="/guides/id-photo-sizes">ID photo sizes</a></p><h2>Related terms</h2><p><a href="/glossary/exif-gps">EXIF and GPS</a> · <a href="/glossary/icc-profile">ICC profiles</a> · <a href="/glossary/alpha-premultiplied">Alpha and premultiplied alpha</a> · <a href="/glossary/bit-depth">Bit depth</a></p><p style="margin-top:22px;"><a href="/glossary">← Back to the glossary</a></p>
+<h2>Worked sizes: pixels needed at 300 PPI</h2>
+<p>The only formula you need is <strong>inches × PPI = pixels</strong>. Applied to the sizes people actually ask for:</p>
+<div class="table-wrap"><table class="spec">
+<tr><th>Print size</th><th>At 150 PPI</th><th>At 300 PPI</th></tr>
+<tr><td>6 × 4 in photo (15.2 × 10.2 cm)</td><td>900 × 600 px</td><td>1800 × 1200 px</td></tr>
+<tr><td>A4 page, 210 × 297 mm (8.27 × 11.69 in)</td><td>1240 × 1754 px</td><td>2480 × 3508 px</td></tr>
+<tr><td>A4 with 10 mm margins (190 × 277 mm printable)</td><td>1122 × 1636 px</td><td>2244 × 3272 px</td></tr>
+</table></div>
+<p>So a full-page A4 image at 300 PPI needs about 8.7 megapixels (2480 × 3508). If your file is 1240 px wide and you print it across the full A4 width, you are really printing at 150 PPI whatever the DPI tag says — divide the pixel width by the print width in inches to get the <em>effective</em> PPI. That reverse check is the honest one: 1800 px spread over 6 inches is 300 PPI; the same 1800 px stretched over 12 inches is 150 PPI, and no metadata edit changes that.</p>
+<h2>Where 295 × 413 comes from</h2>
+<p>Forms that demand 295 × 413 px are not asking for a magic resolution. That is a 25 × 35 mm ID photo converted at 300 PPI: 25 ÷ 25.4 × 300 ≈ 295, and 35 ÷ 25.4 × 300 ≈ 413. The pixel size already encodes both the physical size and the density, which is why uploading a bigger file with a different aspect ratio still gets rejected or cropped by the form.</p>
+<h2>Checking a file before the print shop does</h2>
+<p>When a shop asks for “300 DPI”, ask back: at what physical size? Then check three things yourself: the pixel dimensions (not the DPI tag), the aspect ratio against the target shape, and the effective PPI from the division above. If the effective PPI is low, your options are to print smaller, accept softness at viewing distance, or use a larger original — changing the tag to 300 only shrinks the size the layout software assumes.</p>
+<p class="myth"><strong>Common misconception:</strong> raising the DPI number from 72 to 300 does not sharpen anything; it only makes the image smaller in layout software.</p><h2>Tools on this site</h2><p><a href="/tools/resize">Resize Image</a> · <a href="/tools/id-photo">Rotate &amp; Flip</a> · <a href="/tools/to-pdf">Images to PDF</a></p><h2>Keep reading</h2><p><a href="/guides/resolution-dpi">Resolution and DPI</a> · <a href="/guides/id-photo-sizes">ID photo sizes</a></p><h2>Related terms</h2><p><a href="/glossary/exif-gps">EXIF and GPS</a> · <a href="/glossary/colour-gamut-srgb">Colour gamut, sRGB and ICC</a> · <a href="/glossary/alpha-premultiplied">Alpha and premultiplied alpha</a> · <a href="/glossary/bit-depth">Bit depth</a></p><p style="margin-top:22px;"><a href="/glossary">← Back to the glossary</a></p>
 </div>
 </div>
 </section>

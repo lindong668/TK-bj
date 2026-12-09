@@ -222,7 +222,7 @@
 <div class="pick-foot"><a class="pick-link" href="/zh/guides/compress-to-size">看：压缩到指定 KB →</a><button aria-controls="pickBodyZh3" aria-expanded="false" class="pick-toggle" data-less="收起" data-more="展开阅读" type="button">展开阅读</button></div>
 </article>
 </div>
-<p class="picks-more"><a href="/zh/guides/">查看全部 11 篇原创指南 →</a> &nbsp;·&nbsp; <a href="#tools">或直接跳到工具 ↓</a></p>
+<p class="picks-more"><a href="/zh/guides/">查看全部 20 篇原创指南 →</a> &nbsp;·&nbsp; <a href="#tools">或直接跳到工具 ↓</a></p>
 </div>
 </section>
 
@@ -483,6 +483,17 @@
 </div>
 </section>
 <!-- 最新实测指南：added 2026-11-20 -->
+
+<section class="tools" id="how-we-test">
+<div class="container">
+<h2 class="section-title">本站的实测方法：先做样本，再写结论</h2>
+<div class="content-block" style="max-width:860px;margin:0 auto;">
+<p>PicCalc 不只是一排工具按钮。报名系统卡 200&nbsp;KB、微信里 HEIC 打不开、公众号配图的透明底变黑——这些问题靠一句&ldquo;支持压缩、支持转换&rdquo;解决不了，所以本站把工具和实测文章放在一起维护：工具负责动手，文章负责把参数、顺序和失败原因讲到能复现为止。</p>
+<p>做法分三步。第一步做样本文件：例如<a href="/zh/guides/favicon-rendering-field-test">一个图标、十四个位置</a>的实测，是把同一张图导出成 16/32/48/64/128/256 六档 ICO，再逐个放进标签页、书签、深色模式和 iOS 主屏看它在哪一档开始糊。第二步把数字写出来：<a href="/zh/guides/transparency-accident-report">透明 PNG 事故报告</a>把变黑、变白、出现白边的六种原因分开讲，元数据那篇则给 JPEG 标上八个字段、经过七次保存逐列记录还剩什么。第三步给一张能照着查的表，比如<a href="/zh/guides/icon-qa-checklist">12 格图标质检表</a>，上线前逐格打勾，而不是凭感觉说&ldquo;应该没问题&rdquo;。</p>
+<p>所有处理都在你的浏览器标签页里完成：图片在本地解码、本地运算，下载文件由本地生成，不经过上传。这一点不用听我们说，<a href="/zh/privacy-evidence">隐私实证页</a>给了在 Network 面板里自己验证的步骤。指南里的数字若与工具实际行为对不上，属于我们的错误，修正会记在<a href="/zh/guides/changelog">更新日志</a>里并标注日期；想按任务找入口，可以看<a href="/zh/index-by-need">按需求找工具</a>。</p>
+</div>
+</div>
+</section>
 <section class="tools" id="latest-guides">
 <div class="container">
 <h2 class="section-title">最新实测指南：六篇带数据的实测报告</h2>

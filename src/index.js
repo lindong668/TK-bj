@@ -74,7 +74,17 @@ export default {
 
     const RETIRED_TOOLS = {
       '/tools/remove-bg': '/tools/icon-maker',
-      '/zh/tools/remove-bg': '/zh/tools/icon-maker'
+      '/zh/tools/remove-bg': '/zh/tools/icon-maker',
+      /* V81: glossary 合并，icc 并入色域主讲页 */
+      '/glossary/icc-profile': '/glossary/colour-gamut-srgb',
+      '/zh/glossary/icc-profile': '/zh/glossary/colour-gamut-srgb',
+      /* V81: GSC 高展示旧网址现为 404，301 到对应现行页收回权重 */
+      '/tools/dpi-calculator': '/guides/resolution-dpi',
+      '/zh/tools/dpi-calculator': '/zh/guides/resolution-dpi',
+      '/guides/dpi-guide': '/guides/resolution-dpi',
+      '/zh/guides/dpi-guide': '/zh/guides/resolution-dpi',
+      '/guides/base64-guide': '/guides/base64-image',
+      '/zh/guides/base64-guide': '/zh/guides/base64-image'
     };
 
     /**

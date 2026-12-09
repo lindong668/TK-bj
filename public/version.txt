@@ -1,30 +1,4 @@
-PicCalc full-package build fingerprint
-BUILD_ID=V80-ADSENSE-REMEDIATION-1
+PicCalc build identification
+BUILD_ID=V81-ADSENSE-REMEDIATION-2
 DATE=2026-12-09
-BASE=V74
-SITEMAP_URLS=138
-NEW_GUIDES=20
-NEW_URLS=52
-LAB_IMAGES=13
-REFERENCE_PAGES=30
-TOOL_SHOTS=26
-SEARCH_ENTRIES=46
-ZH_SYNC=2026-11-20
-ZH_GUIDES=10
-DEPLOY=unzip -> npx wrangler deploy
-If this file is missing on your live site, you did NOT deploy this package.
-
-FIX_DATE=2026-12-09
-
 BRAND=PicCalc
-BRAND_SYNC=2026-11-21
-AUDIT=V78-FULL-SITE
-IMG_AUDIT=2026-11-21
-IMG_RESHOT=26
-IMG_VERDICT=26 checked / 12 corrected / 0 missing
-IMG_FRAMING=2026-11-21 header-free (fixed 70px header excluded)
-QR_FIX=2026-11-21 qr-reader + qrcode samples re-shot; clipboard fallback
-RENDER_CHECK=26 EN + 26 ZH at 1440/390, 0 overflow
-FOOTER_AUDIT=142 html / 140 footers (2 noindex utilities) / compliance links 140-140
-FOOTER_FIX=2026-11-21 privacy EN+ZH footer landmark added; ZH &copy; entity fixed on 68 pages
-AD_LABEL_REMOVED=2026-11-21 EN+ZH homepage ad-block label <p>Advertisement</p>/<p>广告</p> removed; ad slots, CSS, ads-config untouched

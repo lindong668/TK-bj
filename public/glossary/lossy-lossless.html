@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Lossy and lossless explained | PicCalc</title>
-<meta content="What JPEG throws away, what PNG keeps, and why re-saving hurts. A bilingual glossary entry with tools and further reading on PicCalc." name="description"/>
+<title>Lossy vs lossless: JPEG, PNG or WebP for screenshots? | PicCalc</title>
+<meta content="JPEG, PNG and WebP compared with a bits-per-pixel calculation you can redo on your own files, and why screenshots and text should not be saved as JPEG." name="description"/>
 <meta content="Lossy and lossless, image glossary, 有损与无损" name="keywords"/>
 <link href="https://piccalc.com/glossary/lossy-lossless" rel="canonical"/>
 <link rel="alternate" hreflang="en" href="https://piccalc.com/glossary/lossy-lossless"/>
@@ -15,12 +15,12 @@
 <meta content="PicCalc" property="og:site_name"/>
 <meta content="en_US" property="og:locale"/>
 <meta content="zh_CN" property="og:locale:alternate"/>
-<meta content="Lossy and lossless explained | PicCalc" property="og:title"/>
-<meta content="What JPEG throws away, what PNG keeps, and why re-saving hurts. A bilingual glossary entry with tools and further reading on PicCalc." property="og:description"/>
+<meta content="Lossy vs lossless: JPEG, PNG or WebP for screenshots? | PicCalc" property="og:title"/>
+<meta content="JPEG, PNG and WebP compared with a bits-per-pixel calculation you can redo on your own files, and why screenshots and text should not be saved as JPEG." property="og:description"/>
 <meta content="https://piccalc.com/glossary/lossy-lossless" property="og:url"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Lossy and lossless explained | PicCalc" name="twitter:title"/>
-<meta content="What JPEG throws away, what PNG keeps, and why re-saving hurts. A bilingual glossary entry with tools and further reading on PicCalc." name="twitter:description"/>
+<meta content="Lossy vs lossless: JPEG, PNG or WebP for screenshots? | PicCalc" name="twitter:title"/>
+<meta content="JPEG, PNG and WebP compared with a bits-per-pixel calculation you can redo on your own files, and why screenshots and text should not be saved as JPEG." name="twitter:description"/>
 
 
 <link href="/favicon.ico" rel="icon" sizes="any"/>
@@ -69,12 +69,24 @@
 <div class="container">
 <div style="max-width:900px;margin:0 auto;">
 <div class="guide-top"><a class="guide-back" href="/">← Back to home</a><span class="guide-crumb"><a href="/" style="color:var(--text-muted);">Home</a><span>› <a href="/reference" style="color:var(--text-muted);">Reference</a> › Lossy and lossless</span></span></div>
-<h1>Lossy and lossless</h1>
-<div class="guide-lead">What JPEG throws away, what PNG keeps, and why re-saving hurts.</div>
+<h1>Lossy vs lossless compression</h1>
+<div class="guide-lead">JPEG, PNG and WebP compared with a bits-per-pixel calculation you can redo on your own files, and why screenshots and text should not be saved as JPEG.</div>
 <p class="gloss-def">What JPEG throws away, what PNG keeps, and why re-saving hurts.</p><p><strong>Lossy</strong> compression discards detail the eye is less likely to notice; <strong>lossless</strong> compression only reorganises data so the original can be rebuilt exactly. JPEG is lossy, PNG is lossless, WebP supports both. Every lossy re-save loses a little more — generational loss.</p>
 <p>You see it when a screenshot saved as JPEG has soft text, a logo shows blocky edges, or a file edited ten times keeps getting worse. Use PNG or high-quality WebP when text and hard edges matter.</p>
 <p>Our <a href="/tools/compress">compressor</a> re-encodes with a quality setting and optional width limit; <a href="/tools/convert">Convert Format</a> offers JPG, PNG and WebP. For text, prefer PNG; for photos, JPEG at 70–85 is usually enough.</p>
-<p class="myth"><strong>Common misconception:</strong> saving a JPEG as PNG restores quality. Lost detail does not come back; it merely stops getting worse.</p><h2>Tools on this site</h2><p><a href="/tools/compress">Compress Image</a> · <a href="/tools/convert">Convert Format</a></p><h2>Keep reading</h2><p><a href="/guides/image-formats">Image formats</a> · <a href="/guides/compress-to-size">Compress to a size</a></p><h2>Related terms</h2><p><a href="/glossary/dpi-ppi">DPI and PPI</a> · <a href="/glossary/exif-gps">EXIF and GPS</a> · <a href="/glossary/icc-profile">ICC profiles</a> · <a href="/glossary/alpha-premultiplied">Alpha and premultiplied alpha</a></p><p style="margin-top:22px;"><a href="/glossary">← Back to the glossary</a></p>
+<h2>The formats side by side</h2>
+<div class="table-wrap"><table class="spec">
+<tr><th>Format</th><th>Lossy?</th><th>Transparency</th><th>Strong at</th><th>Weak at</th></tr>
+<tr><td>JPEG</td><td>Always</td><td>No</td><td>Photos, smooth gradients</td><td>Text, sharp edges, flat colour</td></tr>
+<tr><td>PNG</td><td>Never</td><td>Yes</td><td>Screenshots, logos, line art</td><td>Photos — files stay large</td></tr>
+<tr><td>WebP</td><td>Either mode</td><td>Yes</td><td>Both, when the receiver accepts it</td><td>Older software that cannot open it</td></tr>
+</table></div>
+<h2>A worked example, not a promise</h2>
+<p>An uncompressed 1920 × 1080 image holds 1920 × 1080 × 3 = 6,220,800 bytes of RGB data, about 5.9 MiB. If a JPEG of that frame comes out at 300 KB, that is 300 × 1024 × 8 ÷ (1920 × 1080) ≈ 1.2 bits per pixel instead of 24 — roughly a 20:1 reduction, paid for with discarded detail. You can run the same division on any file you own: file size in bits divided by pixel count tells you how hard it was squeezed. What you cannot do is compare quality numbers across tools: “quality 80” is each encoder's own scale, not a standard unit.</p>
+<h2>Why screenshots should not be JPEGs</h2>
+<p>JPEG works on 8 × 8 pixel blocks and usually stores colour at lower resolution than brightness (chroma subsampling). A photo hides the damage; black text on white, a red error message, or a thin spreadsheet gridline does not — edges get ringing halos and coloured fringes that make small text tiring to read. Screenshots are mostly flat colour and hard edges, exactly what PNG compresses well and losslessly. Save the screenshot as PNG, and reserve JPEG for camera photos where neighbouring pixels already differ gradually.</p>
+<p>You can verify loss yourself: save a PNG, convert it to JPEG, convert back, and compare pixel values at 400% zoom. The PNG-to-PNG route returns identical pixels; the JPEG detour never does.</p>
+<p class="myth"><strong>Common misconception:</strong> saving a JPEG as PNG restores quality. Lost detail does not come back; it merely stops getting worse.</p><h2>Tools on this site</h2><p><a href="/tools/compress">Compress Image</a> · <a href="/tools/convert">Convert Format</a></p><h2>Keep reading</h2><p><a href="/guides/image-formats">Image formats</a> · <a href="/guides/compress-to-size">Compress to a size</a></p><h2>Related terms</h2><p><a href="/glossary/dpi-ppi">DPI and PPI</a> · <a href="/glossary/exif-gps">EXIF and GPS</a> · <a href="/glossary/colour-gamut-srgb">Colour gamut, sRGB and ICC</a> · <a href="/glossary/alpha-premultiplied">Alpha and premultiplied alpha</a></p><p style="margin-top:22px;"><a href="/glossary">← Back to the glossary</a></p>
 </div>
 </div>
 </section>

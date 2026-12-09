@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Vector and raster explained | PicCalc</title>
-<meta content="Pixels versus paths, and when enlarging is hopeless. A bilingual glossary entry with tools and further reading on PicCalc." name="description"/>
+<title>Vector vs raster: logo files and fake SVG checks | PicCalc</title>
+<meta content="What files to hand over for a logo and favicon, and two quick checks for an SVG that secretly contains a bitmap instead of paths." name="description"/>
 <meta content="Vector and raster, image glossary, 矢量与位图" name="keywords"/>
 <link href="https://piccalc.com/glossary/vector-vs-raster" rel="canonical"/>
 <link rel="alternate" hreflang="en" href="https://piccalc.com/glossary/vector-vs-raster"/>
@@ -15,12 +15,12 @@
 <meta content="PicCalc" property="og:site_name"/>
 <meta content="en_US" property="og:locale"/>
 <meta content="zh_CN" property="og:locale:alternate"/>
-<meta content="Vector and raster explained | PicCalc" property="og:title"/>
-<meta content="Pixels versus paths, and when enlarging is hopeless. A bilingual glossary entry with tools and further reading on PicCalc." property="og:description"/>
+<meta content="Vector vs raster: logo files and fake SVG checks | PicCalc" property="og:title"/>
+<meta content="What files to hand over for a logo and favicon, and two quick checks for an SVG that secretly contains a bitmap instead of paths." property="og:description"/>
 <meta content="https://piccalc.com/glossary/vector-vs-raster" property="og:url"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Vector and raster explained | PicCalc" name="twitter:title"/>
-<meta content="Pixels versus paths, and when enlarging is hopeless. A bilingual glossary entry with tools and further reading on PicCalc." name="twitter:description"/>
+<meta content="Vector vs raster: logo files and fake SVG checks | PicCalc" name="twitter:title"/>
+<meta content="What files to hand over for a logo and favicon, and two quick checks for an SVG that secretly contains a bitmap instead of paths." name="twitter:description"/>
 
 
 <link href="/favicon.ico" rel="icon" sizes="any"/>
@@ -69,12 +69,21 @@
 <div class="container">
 <div style="max-width:900px;margin:0 auto;">
 <div class="guide-top"><a class="guide-back" href="/">← Back to home</a><span class="guide-crumb"><a href="/" style="color:var(--text-muted);">Home</a><span>› <a href="/reference" style="color:var(--text-muted);">Reference</a> › Vector and raster</span></span></div>
-<h1>Vector and raster</h1>
-<div class="guide-lead">Pixels versus paths, and when enlarging is hopeless.</div>
+<h1>Vector vs raster images</h1>
+<div class="guide-lead">What files to hand over for a logo and favicon, and two quick checks for an SVG that secretly contains a bitmap instead of paths.</div>
 <p class="gloss-def">Pixels versus paths, and when enlarging is hopeless.</p><p><strong>Raster</strong> images (PNG, JPEG, WebP) are grids of pixels; enlarging beyond the original resolution softens them. <strong>Vector</strong> images (SVG, AI, EPS) are paths and fill rules and scale without loss. Browsers display SVG, but favicons and some system icons still require bitmaps.</p>
 <p>You meet it when a small logo is blown up for a poster, a screenshot is treated as vector art, or an “SVG” turns out to contain an embedded bitmap.</p>
 <p>This site works on raster images, with pixel caps on resize, crop and upscale. The icon tool writes a multi-size ICO; make the SVG in a vector editor and use this site for the bitmap fallbacks.</p>
-<p class="myth"><strong>Common misconception:</strong> a .svg extension guarantees vector content. It may be a wrapped PNG.</p><h2>Tools on this site</h2><p><a href="/tools/icon-maker">ICO &amp; Favicon</a> · <a href="/tools/upscale">Upscale Image</a></p><h2>Keep reading</h2><p><a href="/guides/icon-qa-checklist">Icon QA checklist</a> · <a href="/guides/remove-background">Clean transparent edges</a></p><h2>Related terms</h2><p><a href="/glossary/dpi-ppi">DPI and PPI</a> · <a href="/glossary/exif-gps">EXIF and GPS</a> · <a href="/glossary/icc-profile">ICC profiles</a> · <a href="/glossary/alpha-premultiplied">Alpha and premultiplied alpha</a></p><p style="margin-top:22px;"><a href="/glossary">← Back to the glossary</a></p>
+<h2>Delivering a logo: what to actually hand over</h2>
+<p>A logo job is where the difference stops being theory. A sensible delivery set is: the vector master (SVG, AI or EPS) for print and future resizing; transparent PNGs at a few fixed sizes such as 512 and 1024 px for slides, documents and social avatars; and a multi-size ICO (typically 16, 32 and 48 px in one file) plus a 180 × 180 PNG for favicons and touch icons, which an <a href="/tools/icon-maker">ICO and favicon maker</a> can package for you. Each raster size is rendered from the vector, never enlarged from a smaller raster — doubling a raster's side quadruples its pixels (512 × 512 is 262,144 px; 1024 × 1024 is 1,048,576 px), and the extra pixels are interpolated guesswork, not recovered detail.</p>
+<p>Small sizes deserve their own check: a detailed mark that reads well at 512 px can turn to mush at 16 px, which is why favicon versions are often simplified rather than merely shrunk.</p>
+<h2>Is that SVG really vector? Two checks</h2>
+<ol>
+<li><strong>Open it as text.</strong> An SVG is XML; open it in a text editor and search for <code>&lt;image</code> or <code>data:image</code>. Finding either means a bitmap is embedded inside, and the file's real resolution is that bitmap's, whatever the extension says. Genuine vector files are mostly <code>&lt;path&gt;</code>, <code>&lt;rect&gt;</code> and similar shape elements.</li>
+<li><strong>Zoom to 800%.</strong> True paths stay razor sharp at any zoom. An embedded bitmap softens and eventually shows its pixel grid, exactly like enlarging a PNG.</li>
+</ol>
+<p>An embedded bitmap is not always a mistake — textures and photos inside an illustration legitimately stay raster. The problem is only when someone sells or archives a wrapped PNG believing it will scale to a billboard.</p>
+<p class="myth"><strong>Common misconception:</strong> a .svg extension guarantees vector content. It may be a wrapped PNG.</p><h2>Tools on this site</h2><p><a href="/tools/icon-maker">ICO &amp; Favicon</a> · <a href="/tools/upscale">Upscale Image</a></p><h2>Keep reading</h2><p><a href="/guides/icon-qa-checklist">Icon QA checklist</a> · <a href="/guides/remove-background">Clean transparent edges</a></p><h2>Related terms</h2><p><a href="/glossary/dpi-ppi">DPI and PPI</a> · <a href="/glossary/exif-gps">EXIF and GPS</a> · <a href="/glossary/colour-gamut-srgb">Colour gamut, sRGB and ICC</a> · <a href="/glossary/alpha-premultiplied">Alpha and premultiplied alpha</a></p><p style="margin-top:22px;"><a href="/glossary">← Back to the glossary</a></p>
 </div>
 </div>
 </section>

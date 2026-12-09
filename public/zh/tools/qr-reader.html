@@ -210,6 +210,12 @@
 <div class="faq-item"><h3>为什么识别不出来？</h3><p>最常见是图片太模糊或二维码占比太小。请上传清晰的原图，避免二次压缩。倾斜角度过大、有反光或遮挡也会影响识别。</p></div><div class="faq-item"><h3>会泄露我的图片吗？</h3><p>不会。使用原生接口时完全离线；只有浏览器不支持时才会联网加载备用识别库，但图片始终在本地处理，不会上传。</p></div><div class="faq-item"><h3>能识别多个二维码吗？</h3><p>使用原生 BarcodeDetector 时可以，会把图中所有二维码的内容一并返回。备用方案 jsQR 一次返回一个。</p></div><div class="faq-item"><h3>能识别条形码吗？</h3><p>当前版本只针对二维码（QR Code）。一维条形码的支持会在后续版本加入。</p></div><div class="faq-item"><h3>Safari / Firefox 能用吗？</h3><p>可以。这两个浏览器不支持原生接口，会自动切换到备用识别库 jsQR，功能一样，只是首次需要联网加载库文件。</p></div>
 </div>
 <div class="content-block">
+<h2>先看清它指向哪里，再决定要不要打开</h2>
+<p>群里转发的“活动码”、海报上贴的码、陌生人发来的图片，先在这里解析出原文再行动。结果是网址时，逐字核对域名部分：把字母换成形近字、多加一个后缀、把官方域名放在子域名位置，都是常见的仿冒手法；核对无误也建议自己在浏览器里打开官网入口，而不是直接点解析结果。</p>
+<p>WiFi 二维码解析出来通常长这样：<code>WIFI:T:WPA;S:网络名;P:密码;;</code>，其中 S 后面是 WiFi 名称、P 后面是明文密码——这也意味着把自家 WiFi 码发到群里等于公开密码。识别失败时按这个顺序排查：先把二维码区域单独<a href="/zh/tools/crop">裁出来</a>让它占满画面，再提高对比度或换一张没被微信压缩过的原图；拍印刷码时避开反光和大角度倾斜。一张图里同时有付款码和引流码时，原生识别会返回多个结果，逐条核对再复制，别把第一条默认当成你要的那条。</p>
+<p>解析结果里出现短链接时更要谨慎，短链接看不出最终落点，先确认来源可信再打开。</p>
+</div>
+<div class="content-block">
 <h2>试试其它工具</h2>
 <div class="related-grid"><a class="related-card" href="/zh/tools/qrcode"><span class="ricon">📱</span><span class="rname">二维码生成</span><span class="rdesc">生成自定义二维码</span></a><a class="related-card" href="/zh/tools/crop"><span class="ricon">✂️</span><span class="rname">智能裁剪</span><span class="rdesc">裁剪截图多余部分</span></a><a class="related-card" href="/zh/tools/upscale"><span class="ricon">🔍</span><span class="rname">图片放大</span><span class="rdesc">放大模糊的二维码</span></a><a class="related-card" href="/zh/tools/adjust"><span class="ricon">🎨</span><span class="rname">调色增强</span><span class="rdesc">提高对比度便于识别</span></a></div>
 </div>

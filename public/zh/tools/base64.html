@@ -13,7 +13,7 @@
 <meta content="https://piccalc.com/og-v2.png" name="twitter:image"/>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>图片转 Base64 编码与解码工具</title>
+<title>图片转 Base64 与 Base64 转图片工具</title>
 <meta content="图片与 Base64 Data URL 互相转换，支持带不带 data: 前缀。本地转换，图片不上传。" name="description"/>
 <meta content="图片转 Base64, Base64 解码, Data URL, Base64 编码" name="keywords"/>
 <link href="https://piccalc.com/zh/tools/base64" rel="canonical"/>
@@ -22,11 +22,11 @@
 <meta content="PicCalc" property="og:site_name"/>
 <meta content="zh_CN" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
-<meta content="图片转 Base64 编码与解码工具 | PicCalc" property="og:title"/>
+<meta content="图片转 Base64 与 Base64 转图片工具 | PicCalc" property="og:title"/>
 <meta content="图片与 Base64 Data URL 互相转换，支持带不带 data: 前缀。本地转换，图片不上传。" property="og:description"/>
 <meta content="https://piccalc.com/zh/tools/base64" property="og:url"/>
 
-<meta content="图片转 Base64 编码与解码工具 | PicCalc" name="twitter:title"/>
+<meta content="图片转 Base64 与 Base64 转图片工具 | PicCalc" name="twitter:title"/>
 <meta content="图片与 Base64 Data URL 互相转换，支持带不带 data: 前缀。本地转换，图片不上传。" name="twitter:description"/>
 <link href="/assets/css/style.css?v=20261111g" rel="stylesheet"/>
 <style>.content-section{padding:48px 0;background:transparent;border-top:1px solid var(--border)}
@@ -132,8 +132,8 @@
 <div class="container">
 <a class="back-link" href="/zh/">← 返回首页</a>
 <div class="tool-header">
-<h1>🔤 Base64 转换</h1>
-<p>图片 ↔ Base64 双向转换，一键复制，前端内联图片必备</p>
+<h1>🔤 图片转 Base64 / Base64 转图片</h1>
+<p>上传图片生成 Base64 编码，或粘贴编码还原成图片下载，本地转换不上传</p>
 </div>
 <style>.gen-box{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:8px}
 .gen-out{margin-top:16px}
@@ -213,6 +213,11 @@
 <div class="content-block">
 <h2>关于Base64 转换的常见问题</h2>
 <div class="faq-item"><h3>为什么转换后变大了很多？</h3><p>Base64 编码本身会让体积增加约 33%，这是编码方式的固有开销。所以大图不建议内联，一般只在几 KB 的小图标上使用。</p></div><div class="faq-item"><h3>粘贴的 Base64 没有 data: 前缀能用吗？</h3><p>可以。工具会自动补上 data:image/png;base64, 前缀再解析。如果原图是 JPG 但前缀按 PNG 补，多数浏览器仍能正确识别。</p></div><div class="faq-item"><h3>换行和空格会影响吗？</h3><p>会。请粘贴连续的字符串。如果 Base64 中有换行符，先删除再转换。</p></div><div class="faq-item"><h3>转换有没有大小限制？</h3><p>图片转 Base64 受浏览器内存限制，通常几十 MB 以内没问题。但超过 1 MB 的图片转成 Base64 后体积会很大，不建议这样用。</p></div>
+</div>
+<div class="content-block">
+<h2>体积账：30KB 的图标为什么变成 40KB 文本</h2>
+<p>Base64 把每 3 字节写成 4 个字符，所以编码后约为原文件的 4 ÷ 3 ≈ 1.33 倍，再加上 <code>data:image/png;base64,</code> 这类前缀。换算几个常见量级：3KB 的小图标约变成 4KB 文本，30KB 约变成 40KB，300KB 的照片会变成约 400KB 的一长串字符塞进 HTML 或 CSS——页面还没显示图片，先要下载和解析这段文本，而且它无法像独立图片文件那样被浏览器单独缓存。</p>
+<p>因此适合内联的是几 KB 的小图标、占位图和邮件模板里的小图；首屏大图、商品图老老实实走图片文件。反向还原时，接口返回的字符串常带换行或缺前缀，先去掉空白再粘贴；还原出的图打不开，先检查前缀里的格式和实际内容是否对得上。最后提醒一句：Base64 只是编码不是加密，任何人都能解码还原，带敏感信息的图片转成 Base64 并不等于做了保密处理。什么时候该内嵌、什么时候该用图片文件，见<a href="/zh/guides/base64-image">Base64 图片与 Data URL 指南</a>。</p>
 </div>
 <div class="content-block">
 <h2>试试其它工具</h2>

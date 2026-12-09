@@ -13,7 +13,7 @@
 <meta content="https://piccalc.com/og-v2.png" name="twitter:image"/>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>在线把长图切成多段 | PicCalc</title>
+<title>长图分割：聊天记录与长截图切成多段 | PicCalc</title>
 <meta content="按段数或固定高度把长截图切成多片，不重新缩放，每一片都保留原始清晰度。" name="description"/>
 <meta content="长图分割, 长截图切图, 图片切片, 按高度切分" name="keywords"/>
 <link href="https://piccalc.com/zh/tools/split" rel="canonical"/>
@@ -22,11 +22,11 @@
 <meta content="PicCalc" property="og:site_name"/>
 <meta content="zh_CN" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
-<meta content="在线把长图切成多段 | PicCalc" property="og:title"/>
+<meta content="长图分割：聊天记录与长截图切成多段 | PicCalc" property="og:title"/>
 <meta content="按段数或固定高度把长截图切成多片，不重新缩放，每一片都保留原始清晰度。" property="og:description"/>
 <meta content="https://piccalc.com/zh/tools/split" property="og:url"/>
 
-<meta content="在线把长图切成多段 | PicCalc" name="twitter:title"/>
+<meta content="长图分割：聊天记录与长截图切成多段 | PicCalc" name="twitter:title"/>
 <meta content="按段数或固定高度把长截图切成多片，不重新缩放，每一片都保留原始清晰度。" name="twitter:description"/>
 <link href="/assets/css/style.css?v=20261111g" rel="stylesheet"/>
 <style>.content-section{padding:48px 0;background:transparent;border-top:1px solid var(--border)}
@@ -246,6 +246,12 @@
 
 <h2>无损与体积</h2>
 <p>每一段都是原图的像素复制，不缩放、不重新编码压缩，放大看边缘和原图一致。输出格式是 PNG，所以全部加起来会比原 JPG 大，这是无损的代价。要控制体积，先压缩原图再切。</p>
+</div>
+<div class="content-block">
+<h2>切成几段，先按目标比例倒推段高</h2>
+<p>把长图发小红书或朋友圈时，段高决定每张的比例。原图宽 1080、总高 9000 像素：按每段 1440 像素切（3:4），需要 ceil(9000 ÷ 1440) = 7 段，最后一段只有 9000 − 6 × 1440 = 360 像素高，单独一张又扁又怪。改成均分 6 份，每段 1500 像素，比例接近 3:4.2，七张变六张且每张都完整——先算余数，再决定用“按份数”还是“按高度”。</p>
+<p>聊天记录长截图则优先避开切字：切点落在段落间距或两条消息之间，读起来不断行；按高度切时把段高上下调几十像素，往往就能把切点挪出文字行。切完逐段检查一遍再发：长图里常混着手机号、地址、二维码，某一段单独转发出去时同样会泄露，必要时先<a href="/zh/tools/mosaic">打码</a>再分割。下载的多张 PNG 按顺序命名保存，上传时按序选图，避免图文错位。</p>
+<p>分割前先想好发送顺序和平台的图片张数上限，段数超过上限时宁可加大段高，也别发到一半被截断。</p>
 </div>
 <div class="content-block">
 <h2>试试其它工具</h2>

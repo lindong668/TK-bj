@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Canvas export formats explained | PicCalc</title>
-<meta content="PNG, JPEG and WebP are native; ICO, PDF and SVG are not. A bilingual glossary entry with tools and further reading on PicCalc." name="description"/>
+<title>canvas.toBlob() returning null? Export formats explained | PicCalc</title>
+<meta content="PNG, JPEG and WebP are native canvas formats; ICO, PDF and SVG are not. When toBlob returns null, throws, or silently gives PNG, check in this order." name="description"/>
 <meta content="Canvas export formats, image glossary, Canvas 导出格式" name="keywords"/>
 <link href="https://piccalc.com/glossary/canvas-export-formats" rel="canonical"/>
 <link rel="alternate" hreflang="en" href="https://piccalc.com/glossary/canvas-export-formats"/>
@@ -15,12 +15,12 @@
 <meta content="PicCalc" property="og:site_name"/>
 <meta content="en_US" property="og:locale"/>
 <meta content="zh_CN" property="og:locale:alternate"/>
-<meta content="Canvas export formats explained | PicCalc" property="og:title"/>
-<meta content="PNG, JPEG and WebP are native; ICO, PDF and SVG are not. A bilingual glossary entry with tools and further reading on PicCalc." property="og:description"/>
+<meta content="canvas.toBlob() returning null? Export formats explained | PicCalc" property="og:title"/>
+<meta content="PNG, JPEG and WebP are native canvas formats; ICO, PDF and SVG are not. When toBlob returns null, throws, or silently gives PNG, check in this order." property="og:description"/>
 <meta content="https://piccalc.com/glossary/canvas-export-formats" property="og:url"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Canvas export formats explained | PicCalc" name="twitter:title"/>
-<meta content="PNG, JPEG and WebP are native; ICO, PDF and SVG are not. A bilingual glossary entry with tools and further reading on PicCalc." name="twitter:description"/>
+<meta content="canvas.toBlob() returning null? Export formats explained | PicCalc" name="twitter:title"/>
+<meta content="PNG, JPEG and WebP are native canvas formats; ICO, PDF and SVG are not. When toBlob returns null, throws, or silently gives PNG, check in this order." name="twitter:description"/>
 
 
 <link href="/favicon.ico" rel="icon" sizes="any"/>
@@ -69,12 +69,21 @@
 <div class="container">
 <div style="max-width:900px;margin:0 auto;">
 <div class="guide-top"><a class="guide-back" href="/">← Back to home</a><span class="guide-crumb"><a href="/" style="color:var(--text-muted);">Home</a><span>› <a href="/reference" style="color:var(--text-muted);">Reference</a> › Canvas export formats</span></span></div>
-<h1>Canvas export formats</h1>
-<div class="guide-lead">PNG, JPEG and WebP are native; ICO, PDF and SVG are not.</div>
+<h1>Canvas export formats: toBlob and toDataURL</h1>
+<div class="guide-lead">PNG, JPEG and WebP are native canvas formats; ICO, PDF and SVG are not. When toBlob returns null, throws, or silently gives PNG, check in this order.</div>
 <p class="gloss-def">PNG, JPEG and WebP are native; ICO, PDF and SVG are not.</p><p><code>canvas.toDataURL()</code> and <code>toBlob()</code> support image/png, image/jpeg and image/webp. JPEG has no alpha, so transparent areas get a fill. WebP may fall back to PNG on old Safari. ICO, PDF and SVG are not canvas formats.</p>
 <p>You notice problems when an export grows unexpectedly, transparency turns black, the extension does not match the real encoding, or a data URL pasted into CSS bloats the page.</p>
 <p>Our editing tools export PNG by default; Convert Format offers JPG/WebP/ICO; Images to PDF re-wraps pages with a PDF library; the Base64 tool produces a PNG data URL. Extensions always match the encoding.</p>
-<p class="myth"><strong>Common misconception:</strong> renaming .png to .jpg converts it. The bytes are unchanged and upload forms still reject it.</p><h2>Tools on this site</h2><p><a href="/tools/convert">Convert Format</a> · <a href="/tools/compress">Compress Image</a> · <a href="/tools/base64">Base64 Converter</a> · <a href="/tools/qrcode">QR Code Generator</a></p><h2>Keep reading</h2><p><a href="/guides/base64-image">Base64 images</a> · <a href="/guides/image-formats">Image formats</a></p><h2>Related terms</h2><p><a href="/glossary/dpi-ppi">DPI and PPI</a> · <a href="/glossary/exif-gps">EXIF and GPS</a> · <a href="/glossary/icc-profile">ICC profiles</a> · <a href="/glossary/alpha-premultiplied">Alpha and premultiplied alpha</a></p><p style="margin-top:22px;"><a href="/glossary">← Back to the glossary</a></p>
+<h2>When toBlob gives you nothing: check in this order</h2>
+<ol>
+<li><strong>Is the canvas actually sized?</strong> A canvas with zero width or height has no pixels to encode: <code>toDataURL()</code> returns the empty string <code>"data:,"</code> and <code>toBlob()</code> calls back with <code>null</code>. This happens when export runs before the image has loaded and set the dimensions.</li>
+<li><strong>Is the canvas tainted?</strong> Drawing a cross-origin image without CORS approval makes the canvas origin-dirty, and both export methods then throw a <code>SecurityError</code> instead of returning a file. The fix is serving the image with CORS headers and setting <code>crossOrigin="anonymous"</code>, or hosting it same-origin.</li>
+<li><strong>Did you get the type you asked for?</strong> If the browser cannot encode the requested type, it silently falls back to PNG. Always read <code>blob.type</code> and name the file from that, not from what you requested — a “.webp” file containing PNG bytes breaks upload validators — the same reason a <a href="/tools/convert">format converter</a> must name files from the actual encoding.</li>
+<li><strong>Is quality being ignored?</strong> The quality argument (0 to 1) applies to JPEG and WebP only. Passing it for PNG changes nothing; PNG size is controlled by dimensions and content, not a quality dial.</li>
+<li><strong>Is it simply too big?</strong> Very large canvases can fail to encode or exhaust memory during export even when they display fine. Halving each side quarters the pixel count and is the quickest test of whether size is the cause.</li>
+</ol>
+<p>Working down that list separates the three failure shapes — empty result, thrown error, and wrong format — which otherwise all look like “export is broken”.</p>
+<p class="myth"><strong>Common misconception:</strong> renaming .png to .jpg converts it. The bytes are unchanged and upload forms still reject it.</p><h2>Tools on this site</h2><p><a href="/tools/convert">Convert Format</a> · <a href="/tools/compress">Compress Image</a> · <a href="/tools/base64">Base64 Converter</a> · <a href="/tools/qrcode">QR Code Generator</a></p><h2>Keep reading</h2><p><a href="/guides/base64-image">Base64 images</a> · <a href="/guides/image-formats">Image formats</a></p><h2>Related terms</h2><p><a href="/glossary/dpi-ppi">DPI and PPI</a> · <a href="/glossary/exif-gps">EXIF and GPS</a> · <a href="/glossary/colour-gamut-srgb">Colour gamut, sRGB and ICC</a> · <a href="/glossary/alpha-premultiplied">Alpha and premultiplied alpha</a></p><p style="margin-top:22px;"><a href="/glossary">← Back to the glossary</a></p>
 </div>
 </div>
 </section>

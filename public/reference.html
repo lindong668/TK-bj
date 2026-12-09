@@ -69,7 +69,7 @@
 <div class="container">
 <div style="max-width:900px;margin:0 auto;">
 <div class="guide-top"><a class="guide-back" href="/">← Back to home</a><span class="guide-crumb"><a href="/" style="color:var(--text-muted);">Home</a><span>› <a href="/reference" style="color:var(--text-muted);">Reference</a> › Reference</span></span></div>
-<h1>Reference</h1>
+<h1>Image reference: examples, glossary and privacy checks</h1>
 <div class="guide-lead">Four ways to check the work instead of trusting a claim: real before/after examples, a use-case index that starts from what you want to do, a bilingual glossary, and a privacy test you can repeat in your own browser.</div>
 
 <div class="ref-grid">
@@ -85,6 +85,17 @@
 <li><strong>Glossary:</strong> the terms that decide whether a file will print correctly or look wrong on another screen.</li>
 <li><strong>Privacy proof:</strong> a repeatable check, not a promise.</li>
 </ul>
+
+<h2>How this reference is organised</h2>
+<p>The four sections are divided by the kind of question you are asking, not by tool name. <strong>Examples</strong> answer &ldquo;what will actually come out?&rdquo; &mdash; one measured before/after per tool, with the input, settings and output size recorded. <strong>Start from your task</strong> answers &ldquo;which tools, in what order?&rdquo; for twelve common jobs. The <strong>glossary</strong> answers &ldquo;what does this term decide?&rdquo; for the ten concepts &mdash; DPI, EXIF, ICC, alpha, bit depth, lossy compression, gamut, vector versus raster, canvas limits and export formats &mdash; that most often explain a surprising result. <strong>Privacy evidence</strong> answers &ldquo;how do I check that claim myself?&rdquo; with a Network-panel test you can repeat in your own browser.</p>
+<p>That division is deliberate. A guide explains reasoning at length; an example shows one concrete run; a glossary entry defines a term once so guides do not redefine it each time. If you only need to finish a job, start from the task index. If a result looks wrong &mdash; a transparent PNG turned black, a print came out soft, a favicon is blurry at 16&nbsp;px &mdash; the glossary term is usually the fastest route to the cause, and the linked guide gives the measured detail behind it.</p>
+<h2>Three reading paths</h2>
+<ul>
+<li><strong>Shipping a website icon:</strong> task index for the tool order, then the <a href="/guides/favicon-rendering-field-test">fourteen-placement field test</a>, then the <a href="/guides/icon-qa-checklist">12-cell QA sheet</a> before you deploy.</li>
+<li><strong>Meeting an upload limit:</strong> the compression example for realistic output sizes, the glossary entry on lossy compression, then the <a href="/guides/compress-to-size">compress-to-a-target-size guide</a> for the order of operations.</li>
+<li><strong>Sharing a photo safely:</strong> privacy evidence first, so you can verify local processing, then the <a href="/guides/metadata-trail">metadata trail report</a> to see which fields survive each save.</li>
+</ul>
+<p>Reference pages are maintained with the tools they describe. When a tool&rsquo;s behaviour changes, the affected example and glossary entry are updated in the same release, and measured reports keep their original date with corrections recorded in the <a href="/guides/changelog">Lab Changelog</a>. The Chinese edition covers the same material with scenarios drawn from Chinese services &mdash; exam-registration uploads, WeChat image handling, official-account covers &mdash; rather than word-for-word translation.</p>
 </div>
 </div>
 </section>

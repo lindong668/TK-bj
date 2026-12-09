@@ -225,7 +225,7 @@
 <div class="pick-foot"><a class="pick-link" href="/guides/exif-privacy">Read the guide: EXIF and privacy risks →</a><button aria-controls="pickBodyEn3" aria-expanded="false" class="pick-toggle" data-less="Show less" data-more="Read more" type="button">Read more</button></div>
 </article>
 </div>
-<p class="picks-more"><a href="/guides/">Browse all 11 original guides →</a> &nbsp;·&nbsp; <a href="#tools">Or jump straight to the tools ↓</a></p>
+<p class="picks-more"><a href="/guides/">Browse all 20 original guides →</a> &nbsp;·&nbsp; <a href="#tools">Or jump straight to the tools ↓</a></p>
 </div>
 </section>
 
@@ -488,6 +488,21 @@
 </section>
 
 <!-- Latest field guides: added 2026-11-20 -->
+
+<section class="tools" id="how-we-test">
+<div class="container">
+<h2 class="section-title">How we test before we publish</h2>
+<div class="content-block" style="max-width:860px;margin:0 auto;">
+<p>PicCalc is not only a grid of tool buttons. The tools and the writing are maintained together: when a tool has a limit, a surprising export format or a failure mode, we try to show the evidence rather than ask you to trust a one-line description. That is why the guides below are built around specimen files and repeatable checks.</p>
+<ul>
+<li><strong>Start from a real file.</strong> The <a href="/guides/favicon-rendering-field-test">favicon field test</a> exports one mark as a six-size .ico and inspects the same bitmap in fourteen placements, from browser tabs and dark mode to iOS masks. The point is not that an icon &ldquo;looks fine&rdquo; at 256&nbsp;px, but where it stops being readable.</li>
+<li><strong>Print the numbers.</strong> The <a href="/guides/transparency-accident-report">transparency accident report</a> separates six different ways a transparent PNG can turn black, white or haloed, and the metadata report follows eight tagged fields through seven saves so you can see what survives each step.</li>
+<li><strong>End with a check you can repeat.</strong> The <a href="/guides/icon-qa-checklist">12-cell icon QA sheet</a> turns those observations into pass/fail checks, and our <a href="/privacy-evidence">privacy evidence page</a> shows how to watch your own browser&rsquo;s Network panel while an image is processed locally.</li>
+</ul>
+<p>Every tool runs in your browser tab: the file is decoded locally, edits are Canvas operations on those pixels, and the download is generated as a local blob. There is no upload step to wait for and no server copy to delete later. When a guide and a tool disagree, that is a bug in one of them &mdash; corrections are dated in the <a href="/guides/changelog">Lab Changelog</a> instead of being silently rewritten, and the <a href="/reference">Reference section</a> collects the examples, glossary and task index behind these claims.</p>
+</div>
+</div>
+</section>
 <section class="tools" id="latest-guides">
 <div class="container">
 <h2 class="section-title">Latest field guides: six measured reports</h2>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Browser canvas limits explained | PicCalc</title>
-<meta content="Why very large images fail silently, and the caps this site applies. A bilingual glossary entry with tools and further reading on PicCalc." name="description"/>
+<title>Canvas size limits: how much memory a large image uses | PicCalc</title>
+<meta content="Why very large images and long screenshots fail silently in the browser, with a side-length-to-memory table at four bytes per pixel." name="description"/>
 <meta content="Browser canvas limits, image glossary, 浏览器画布上限" name="keywords"/>
 <link href="https://piccalc.com/glossary/canvas-limits" rel="canonical"/>
 <link rel="alternate" hreflang="en" href="https://piccalc.com/glossary/canvas-limits"/>
@@ -15,12 +15,12 @@
 <meta content="PicCalc" property="og:site_name"/>
 <meta content="en_US" property="og:locale"/>
 <meta content="zh_CN" property="og:locale:alternate"/>
-<meta content="Browser canvas limits explained | PicCalc" property="og:title"/>
-<meta content="Why very large images fail silently, and the caps this site applies. A bilingual glossary entry with tools and further reading on PicCalc." property="og:description"/>
+<meta content="Canvas size limits: how much memory a large image uses | PicCalc" property="og:title"/>
+<meta content="Why very large images and long screenshots fail silently in the browser, with a side-length-to-memory table at four bytes per pixel." property="og:description"/>
 <meta content="https://piccalc.com/glossary/canvas-limits" property="og:url"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Browser canvas limits explained | PicCalc" name="twitter:title"/>
-<meta content="Why very large images fail silently, and the caps this site applies. A bilingual glossary entry with tools and further reading on PicCalc." name="twitter:description"/>
+<meta content="Canvas size limits: how much memory a large image uses | PicCalc" name="twitter:title"/>
+<meta content="Why very large images and long screenshots fail silently in the browser, with a side-length-to-memory table at four bytes per pixel." name="twitter:description"/>
 
 
 <link href="/favicon.ico" rel="icon" sizes="any"/>
@@ -69,12 +69,25 @@
 <div class="container">
 <div style="max-width:900px;margin:0 auto;">
 <div class="guide-top"><a class="guide-back" href="/">← Back to home</a><span class="guide-crumb"><a href="/" style="color:var(--text-muted);">Home</a><span>› <a href="/reference" style="color:var(--text-muted);">Reference</a> › Browser canvas limits</span></span></div>
-<h1>Browser canvas limits</h1>
-<div class="guide-lead">Why very large images fail silently, and the caps this site applies.</div>
+<h1>Browser canvas size limits</h1>
+<div class="guide-lead">Why very large images and long screenshots fail silently in the browser, with a side-length-to-memory table at four bytes per pixel.</div>
 <p class="gloss-def">Why very large images fail silently, and the caps this site applies.</p><p>Canvas pixels live in memory at four bytes each: 4000×4000 is 64 MB, 8000×8000 is 256 MB. Browsers also cap the maximum side and total area. Chrome usually allows up to 16384 px per side; Safari and mobile are lower and vary by device.</p>
 <p>You hit the limit when stitching a very long screenshot, enlarging a scan, or rendering many PDF pages at once. Symptoms include a black preview, a zero-byte export, or a frozen tab.</p>
 <p>Our editing tools cap the working side at 3000 px and crop/upscale at 4000 px; larger requests are scaled down first. Split long images into parts and stitch afterwards.</p>
-<p class="myth"><strong>Common misconception:</strong> a machine with more RAM cannot fail. Browsers also have per-canvas area and GPU texture limits.</p><h2>Tools on this site</h2><p><a href="/tools/resize">Resize Image</a> · <a href="/tools/upscale">Upscale Image</a> · <a href="/tools/split">Split Long Image</a> · <a href="/tools/to-pdf">Images to PDF</a></p><h2>Keep reading</h2><p><a href="/guides/image-to-pdf-page-geometry">PDF page geometry</a> · <a href="/guides/long-screenshot-stitch-split">Long screenshot split</a></p><h2>Related terms</h2><p><a href="/glossary/dpi-ppi">DPI and PPI</a> · <a href="/glossary/exif-gps">EXIF and GPS</a> · <a href="/glossary/icc-profile">ICC profiles</a> · <a href="/glossary/alpha-premultiplied">Alpha and premultiplied alpha</a></p><p style="margin-top:22px;"><a href="/glossary">← Back to the glossary</a></p>
+<h2>Memory by side length</h2>
+<p>At four bytes per pixel (red, green, blue, alpha), a square canvas costs:</p>
+<div class="table-wrap"><table class="spec">
+<tr><th>Side</th><th>Pixels</th><th>Memory (1 MB = 1,000,000 bytes)</th></tr>
+<tr><td>1000 × 1000</td><td>1.0 megapixels</td><td>4 MB</td></tr>
+<tr><td>2000 × 2000</td><td>4.0 megapixels</td><td>16 MB</td></tr>
+<tr><td>3000 × 3000</td><td>9.0 megapixels</td><td>36 MB</td></tr>
+<tr><td>4000 × 4000</td><td>16.0 megapixels</td><td>64 MB</td></tr>
+<tr><td>6000 × 6000</td><td>36.0 megapixels</td><td>144 MB</td></tr>
+<tr><td>8000 × 8000</td><td>64.0 megapixels</td><td>256 MB</td></tr>
+<tr><td>12000 × 12000</td><td>144.0 megapixels</td><td>576 MB</td></tr>
+</table></div>
+<p>Two consequences follow. First, doubling the side quadruples the memory, so “just a bit bigger” gets expensive fast. Second, that figure is per canvas: an editor holding the source image, a working copy and an undo snapshot at 4000 × 4000 is already near 3 × 64 = 192 MB before the browser's own overhead. Shape matters less than area — a narrow 1000 × 20000 long screenshot is 20 megapixels and 80 MB, heavier than a 4000 × 4000 square, which is why <a href="/tools/split">splitting a long image</a> into parts works when stitching it in one canvas hits limits that ordinary photos never approach.</p>
+<p class="myth"><strong>Common misconception:</strong> a machine with more RAM cannot fail. Browsers also have per-canvas area and GPU texture limits.</p><h2>Tools on this site</h2><p><a href="/tools/resize">Resize Image</a> · <a href="/tools/upscale">Upscale Image</a> · <a href="/tools/split">Split Long Image</a> · <a href="/tools/to-pdf">Images to PDF</a></p><h2>Keep reading</h2><p><a href="/guides/image-to-pdf-page-geometry">PDF page geometry</a> · <a href="/guides/long-screenshot-stitch-split">Long screenshot split</a></p><h2>Related terms</h2><p><a href="/glossary/dpi-ppi">DPI and PPI</a> · <a href="/glossary/exif-gps">EXIF and GPS</a> · <a href="/glossary/colour-gamut-srgb">Colour gamut, sRGB and ICC</a> · <a href="/glossary/alpha-premultiplied">Alpha and premultiplied alpha</a></p><p style="margin-top:22px;"><a href="/glossary">← Back to the glossary</a></p>
 </div>
 </div>
 </section>

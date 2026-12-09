@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>把图片压缩到指定文件大小（KB）| PicCalc</title>
+<title>图片压缩到 100KB / 200KB：指定大小怎么压 | PicCalc</title>
 <meta content="需要一张小于 200 KB 的照片？了解为什么只调质量不够、为什么限制宽度更有效，以及如何精确压到目标体积。" name="description"/>
 <meta content="图片压缩到指定大小, 压缩到 200KB, 限制图片体积, 图片宽度与体积" name="keywords"/>
 <link href="https://piccalc.com/zh/guides/compress-to-size" rel="canonical"/>
@@ -12,18 +12,18 @@
 <meta content="PicCalc" property="og:site_name"/>
 <meta content="zh_CN" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
-<meta content="把图片压缩到指定文件大小（KB）| PicCalc" property="og:title"/>
+<meta content="图片压缩到 100KB / 200KB：指定大小怎么压 | PicCalc" property="og:title"/>
 <meta content="需要一张小于 200 KB 的照片？了解为什么只调质量不够、为什么限制宽度更有效，以及如何精确压到目标体积。" property="og:description"/>
 <meta content="https://piccalc.com/zh/guides/compress-to-size" property="og:url"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="把图片压缩到指定文件大小（KB）| PicCalc" name="twitter:title"/>
+<meta content="图片压缩到 100KB / 200KB：指定大小怎么压 | PicCalc" name="twitter:title"/>
 <meta content="需要一张小于 200 KB 的照片？了解为什么只调质量不够、为什么限制宽度更有效，以及如何精确压到目标体积。" name="twitter:description"/>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Article",
-      "headline": "把图片压缩到指定文件大小（KB）| PicCalc",
+      "headline": "图片压缩到 100KB / 200KB：指定大小怎么压 | PicCalc",
       "description": "需要一张小于 200 KB 的照片？了解为什么只调质量不够、为什么限制宽度更有效，以及如何精确压到目标体积。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-10-22",
@@ -215,6 +215,10 @@
 </ul>
 </div>
 <div class="content-block">
+<h2>报名系统同时卡三样：像素、KB 和格式</h2>
+<p>很多报名和招聘系统不是只卡体积，而是三条一起卡：像素尺寸要对（例如 295 × 413）、文件不超过某个 KB、格式只收 JPG。只压体积不改像素、或只改像素不管体积，都会被退回。正确顺序是先按要求<a href="/zh/tools/crop">裁到目标像素</a>，再转成指定格式，最后用质量微调体积。</p>
+<p>体积目标也要留余量：系统写 200KB，按 1000 字节算的上限是 200,000 字节，按 1024 算是 204,800 字节，压到 190,000 字节以内两种算法都过。再算一笔像素账：一张 4000 × 3000 的手机照片有 1200 万像素，缩到 1200 × 900 后只剩 108 万像素，约为原来的 9%，这就是为什么先缩尺寸比硬降质量有效得多——需要存储的信息先少了九成。压完放大看人脸和文字边缘，确认没有块状伪影再提交，截止前不要拿成品反复重压。</p>
+<p>提交失败时先看系统报错卡的是哪一项，对症调整，不要三项一起改到面目全非。</p>
 <h2>关于压缩到指定大小的常见问题</h2>
 <div class="faq-list">
 <div class="faq-item">

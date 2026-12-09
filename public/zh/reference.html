@@ -69,7 +69,7 @@
 <div class="container">
 <div style="max-width:900px;margin:0 auto;">
 <div class="guide-top"><a class="guide-back" href="/zh/">← 返回首页</a><span class="guide-crumb"><a href="/zh/" style="color:var(--text-muted);">首页</a><span>› <a href="/zh/reference" style="color:var(--text-muted);">参考</a> › 参考</span></span></div>
-<h1>参考</h1>
+<h1>图片处理参考：示例、词典与隐私自查</h1>
 <div class="guide-lead">四个栏目都用可核对的方式说话：每个工具的真实前后对比、从“我想做什么”出发的场景索引、中英双语概念词典，以及能在你自己浏览器里复现的隐私测试。</div>
 
 <div class="ref-grid">
@@ -85,6 +85,18 @@
 <li><strong>概念词典：</strong>决定一张图能不能正确打印、会不会在别的屏幕上变色的那些词。</li>
 <li><strong>隐私实证：</strong>一套可重复的检查方法，而不是一句承诺。</li>
 </ul>
+
+<h2>这个参考区是怎么组织的</h2>
+<p>四个栏目按&ldquo;你在问哪类问题&rdquo;划分，不按工具名划分。<strong>前后对比示例库</strong>回答&ldquo;到底会输出什么&rdquo;：26 个工具各一组实测，输入文件、参数、输出尺寸都记录在案。<strong>按需求找工具</strong>回答&ldquo;用哪些工具、什么顺序&rdquo;，覆盖 12 个常见任务。<strong>图片概念词典</strong>回答&ldquo;这个词决定了什么&rdquo;，只收十个最常导致结果出乎意料的概念：DPI、EXIF、ICC、alpha、位深、有损压缩、色域、矢量与位图、画布上限、导出格式。<strong>隐私实证</strong>回答&ldquo;这话我怎么自己验证&rdquo;，给一套在浏览器 Network 面板里能复现的检查方法。</p>
+<p>这样分工是有意的：指南负责把道理讲透，示例负责展示一次真实运行，词典负责把术语定义一次、避免每篇指南重复解释。只想把活干完，从需求索引进；结果不对劲——透明图变黑、打印发虚、16&nbsp;px 图标糊成一团——先查词典里对应的词，通常最快找到原因，再顺链接去看指南里的实测细节。</p>
+<h2>按场景选入口</h2>
+<ul>
+<li><strong>报名、考试上传照片：</strong>先看<a href="/zh/index-by-need">需求索引</a>里&ldquo;报名照片压到 200&nbsp;KB&rdquo;和证件照两条的顺序，再看压缩示例的真实输出大小，最后读<a href="/zh/guides/compress-to-size">压缩到指定 KB</a>。</li>
+<li><strong>微信里发图：</strong>HEIC 打不开先走需求索引的转换路径；在意拍摄地点，先做<a href="/zh/privacy-evidence">隐私实证</a>的自查，再看<a href="/zh/guides/metadata-trail">元数据留存报告</a>确认哪些字段还在。</li>
+<li><strong>公众号或小程序配图：</strong>透明底变黑先查词典的 alpha，再读<a href="/zh/guides/transparency-accident-report">透明 PNG 事故报告</a>对号入座是哪一种失效。</li>
+<li><strong>要打印：</strong>先查词典的 DPI 与画布上限，确认像素够不够，再决定要不要放大，避免把插值当成真实细节。</li>
+</ul>
+<p>参考页与它描述的工具同步维护：工具行为变了，对应示例和词条在同一批更新里一起改；实测报告保留原始日期，修正记在<a href="/zh/guides/changelog">更新日志</a>。中文版不是英文版的逐字翻译，场景取自报名系统、微信、公众号等中文使用环境，数字与英文版一致。</p>
 </div>
 </div>
 </section>

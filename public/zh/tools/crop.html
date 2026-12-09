@@ -13,7 +13,7 @@
 <meta content="https://piccalc.com/og-v2.png" name="twitter:image"/>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>在线裁剪图片到常用平台尺寸 | PicCalc</title>
+<title>按平台尺寸裁剪图片：小红书、电商主图与头像 | PicCalc</title>
 <meta content="按社交平台、电商常用尺寸预设裁剪，也可输入自定义宽高；支持填充与适应模式，高质量输出。" name="description"/>
 <meta content="图片裁剪, 平台尺寸裁剪, 自定义裁剪, 裁剪预设" name="keywords"/>
 <link href="https://piccalc.com/zh/tools/crop" rel="canonical"/>
@@ -22,11 +22,11 @@
 <meta content="PicCalc" property="og:site_name"/>
 <meta content="zh_CN" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
-<meta content="在线裁剪图片到常用平台尺寸 | PicCalc" property="og:title"/>
+<meta content="按平台尺寸裁剪图片：小红书、电商主图与头像 | PicCalc" property="og:title"/>
 <meta content="按社交平台、电商常用尺寸预设裁剪，也可输入自定义宽高；支持填充与适应模式，高质量输出。" property="og:description"/>
 <meta content="https://piccalc.com/zh/tools/crop" property="og:url"/>
 
-<meta content="在线裁剪图片到常用平台尺寸 | PicCalc" name="twitter:title"/>
+<meta content="按平台尺寸裁剪图片：小红书、电商主图与头像 | PicCalc" name="twitter:title"/>
 <meta content="按社交平台、电商常用尺寸预设裁剪，也可输入自定义宽高；支持填充与适应模式，高质量输出。" name="twitter:description"/>
 <link href="/assets/css/style.css?v=20261111g" rel="stylesheet"/>
 <style>.content-section{padding:48px 0;background:transparent;border-top:1px solid var(--border)}
@@ -133,7 +133,7 @@
 <a class="back-link" href="/zh/">← 返回首页</a>
 <div class="tool-header">
 <h1>✂️ 智能裁剪</h1>
-<p>内置十几种平台标准尺寸，选中即裁，不用再查尺寸表</p>
+<p>小红书竖图、电商方图、头像封面等十几种平台尺寸，选中即裁，不用再查尺寸表</p>
 </div>
 <section class="tool-quickstart" aria-labelledby="qs-crop">
 <div class="qs-head">
@@ -223,6 +223,12 @@
 <div class="content-block">
 <h2>关于智能裁剪的常见问题</h2>
 <div class="faq-item"><h3>为什么裁剪后图片变模糊了？</h3><p>如果原图比目标尺寸小，就等于在放大，任何工具都会损失清晰度。建议用尺寸足够的原图，或先用「图片放大」工具提升分辨率再裁剪。</p></div><div class="faq-item"><h3>「裁剪填满」会把人裁掉吗？</h3><p>有可能。它取的是居中最大矩形，如果人物偏在一侧就可能被切到。这种情况请改用「完整保留」，或先用「智能裁剪」调整构图。</p></div><div class="faq-item"><h3>图片尺寸标准统一吗？</h3><p>295×413、413×579 是常见的像素规格（对应 25×35mm 和 35×49mm，300dpi）。不同平台要求可能略有差异，请以收件平台的官方规格为准。</p></div><div class="faq-item"><h3>能一次裁剪多张图吗？</h3><p>当前版本一次处理一张。批量需求可以先用「图片拼接」把多张合成一张再统一处理，或者逐张操作。</p></div>
+</div>
+<div class="content-block">
+<h2>“裁剪填满”到底会切掉多少，先算一笔账</h2>
+<p>居中裁剪的损失可以提前算出来。一张 4000 × 3000 的横图：裁成 1:1 方图要切到 3000 × 3000，宽度少 1000 像素（25%）；裁成小红书常用的 3:4 竖图，保留宽度只有 3000 × 3 ÷ 4 = 2250 像素，等于切掉 43.75% 的宽度——如果人物站在画面一侧，半个身子就没了。这种情况要么改用「完整保留」加留白，要么先调整构图把主体挪到中间。</p>
+<p>电商主图同理：平台要方图时，商品本身占画面太满，裁完边缘会被切；拍摄时四周各留一成左右余量，后期裁剪才有回旋余地。封面图还要给标题文字留位置，主体压在正中央时，后加的文字只能盖在主体上。平台尺寸会变，预设只是起点，发布前以平台当次提示为准；裁完下载的是 PNG，体积偏大时再<a href="/zh/tools/compress">压缩</a>，不要为了凑体积反复裁剪同一张图。</p>
+<p>同一批图要发多个平台时，从原图分别裁每个比例，不要拿竖图版再裁方图，画面会被越裁越窄。</p>
 </div>
 <div class="content-block">
 <h2>试试其它工具</h2>
