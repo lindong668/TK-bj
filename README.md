@@ -1,3 +1,9 @@
+# PicCalc — V80（2026-12-09）
+
+- HTML 响应改 must-revalidate，避免旧缓存挡住互链/审核标记更新。
+
+---
+
 # PicCalc — V79 AdSense 整改第一批（2026-12-09）
 
 - Worker 统一注入 AdSense 审核标记（全站 200 HTML 每页恰好一份，不新增广告脚本/广告位）与页脚姐妹站 Doviren 互链（中英对应）。

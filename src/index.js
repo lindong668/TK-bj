@@ -275,7 +275,7 @@ export default {
       );
     }
 
-    /* V79 AdSense 整改第一批：统一注入审核标记与姐妹站互链。
+    /* V80 AdSense 整改第一批缓存修复：统一注入审核标记与姐妹站互链。
      * 只处理 200 HTML；已有标记/链接不重复；不新增广告脚本或广告位。 */
     const ct = res.headers.get('content-type') || '';
     if (request.method === 'GET' && res.status === 200 && ct.includes('text/html')
@@ -294,6 +294,7 @@ export default {
       }
       const h = new Headers(res.headers);
       h.delete('content-length'); h.delete('content-encoding');
+      h.set('cache-control', 'public, max-age=0, must-revalidate');
       return new Response(html, { status: res.status, headers: h });
     }
 
