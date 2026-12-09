@@ -300,7 +300,12 @@ export default {
         const sister = zh
           ? '<p style="margin-bottom:6px;">姐妹站：<a href="https://hub.piccalc.com/zh/" style="color:#818cf8;">Doviren 工具站</a>（PicCalc 同一团队维护的通用工具、IP 与 DNS 查询站）</p>'
           : '<p style="margin-bottom:6px;">Sister site: <a href="https://hub.piccalc.com/" style="color:#818cf8;">Doviren tools</a> — general utilities, IP and DNS lookup by the PicCalc team.</p>';
-        html = html.replace(/<\/footer>/i, sister + '</footer>');
+        /* V82: 注入 footer-bottom 容器内，继承居中/字号/颜色，避免贴左下角 */
+        if (html.includes('class="footer-bottom"')) {
+          html = html.replace(/(<div class="footer-bottom">)/i, '$1' + sister);
+        } else {
+          html = html.replace(/<\/footer>/i, '<div class="footer-bottom">' + sister + '</div></footer>');
+        }
       }
       const h = new Headers(res.headers);
       h.delete('content-length'); h.delete('content-encoding');
