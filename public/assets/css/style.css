@@ -1083,6 +1083,8 @@ table.spec tr:last-child td { border-bottom: none; }
 }
 
 .related-tool span { display: block; font-size: 24px; margin-bottom: 6px; }
+.related-tool span:last-of-type { font-size: 14px; margin-bottom: 0; }
+.related-desc { display: block; margin-top: 4px; font-size: 12px; font-weight: 400; color: var(--text-secondary); line-height: 1.5; }
 
 .related-tool:hover {
     border-color: var(--primary);

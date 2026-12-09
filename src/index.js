@@ -291,6 +291,17 @@ export default {
     if (request.method === 'GET' && res.status === 200 && ct.includes('text/html')
         && pathname !== '/build-check' && !pathname.startsWith('/google')) {
       let html = await res.text();
+      /* V85: 中文页禁止浏览器自动翻译成英文，并锁定 data-lang=zh，
+       * 避免用户 Chrome 把中文工具标签翻成英文。 */
+      if (pathname.startsWith('/zh')) {
+        html = html.replace(/<html([^>]*)>/i, function(m, attrs) {
+          attrs = attrs.replace(/\sdata-lang="[^"]*"/i, '').replace(/\stranslate="[^"]*"/i, '');
+          return '<html' + attrs + ' data-lang="zh" translate="no">';
+        });
+        if (!html.includes('name="google" content="notranslate"')) {
+          html = html.replace(/<head([^>]*)>/i, '<head$1><meta name="google" content="notranslate"/>');
+        }
+      }
       if (!html.includes('google-adsense-account')) {
         html = html.replace(/<head([^>]*)>/i,
           '<head$1><meta content="ca-pub-8915931557404979" name="google-adsense-account"/>');

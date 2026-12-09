@@ -28,7 +28,7 @@
 
 <meta content="图片拼接 — 竖向、横向或九宫格 | PicCalc" name="twitter:title"/>
 <meta content="把多张图竖向、横向或按网格拼接，可自己拖动排序，并调整间距、背景色与对齐方式。" name="twitter:description"/>
-<link href="/assets/css/style.css?v=20261209a" rel="stylesheet"/>
+<link href="/assets/css/style.css?v=20261209b" rel="stylesheet"/>
 <style>.content-section{padding:48px 0;background:transparent;border-top:1px solid var(--border)}
 .content-section .container{max-width:860px}
 .content-block{margin-bottom:40px}
@@ -344,9 +344,7 @@ function renderThumbs(){
     d.appendChild(img);d.appendChild(bar);thumbs.appendChild(d);});
   var hint=document.getElementById('stitchOrderHint');
   thumbs.style.display=imgs.length?'':'none';
-  if(hint)hint.textContent=!imgs.length?'':(window.PSLang&&PSLang.get()==='zh')
-    ? ('共 '+imgs.length+' 张。长图按第 1 → '+imgs.length+' 张从上到下拼接；九宫格按第 1 → '+imgs.length+' 张从左到右、从上到下填格。用 ↑ ↓ 或直接拖动卡片改顺序。')
-    : (imgs.length+' images. Long strip stacks image 1 → '+imgs.length+' top to bottom; grid fills cells left-to-right, top-to-bottom. Use ↑ ↓ or drag cards to reorder.');
+  if(hint)hint.textContent=!imgs.length?'':('共 '+imgs.length+' 张。长图按第 1 → '+imgs.length+' 张从上到下拼接；九宫格按第 1 → '+imgs.length+' 张从左到右、从上到下填格。用 ↑ ↓ 或直接拖动卡片改顺序。');
   controls.classList.toggle('active',imgs.length>0);}
 function addFiles(list){
   Promise.all(Array.from(list).map(loadImage))
@@ -386,8 +384,8 @@ function process(list){
 })();
 </script>
 <script src="/zh/assets/js/main.js?v=20261111g"></script>
-<script src="/zh/assets/js/i18n-dict.js?v=20261209a"></script>
-<script src="/zh/assets/js/i18n.js?v=20261209a"></script>
+<script src="/zh/assets/js/i18n-dict.js?v=20261209b"></script>
+<script src="/zh/assets/js/i18n.js?v=20261209b"></script>
 <script src="/zh/assets/js/ux.js?v=20261108ml"></script>
 <script src="/assets/data/search-zh.js" defer></script>
 <script src="/assets/js/search.js" defer></script>
