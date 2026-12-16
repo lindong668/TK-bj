@@ -164,6 +164,12 @@ export default {
         changed = true;
       }
 
+      /* ★ V88：⑥ 剥掉尾斜杠之后同样要复查退役表。② 在 ⑥ 之前，
+       * 带尾斜杠的旧地址（如 /glossary/icc-profile/、/zh/tools/remove-bg/）
+       * 剥完才露出表里的键；不复查就会拿旧路径去探测、404 不跳，
+       * 最终落 404 兜底（2026-12-16 GSC 实测 icc 中英带斜杠版均 404）。 */
+      if (RETIRED_TOOLS[p]) { p = RETIRED_TOOLS[p]; changed = true; }
+
       /* ⑦ 协议 + 主机 */
       const need = changed || u.hostname !== 'piccalc.com' || u.protocol !== 'https:';
       if (!need) return null;

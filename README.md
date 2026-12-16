@@ -1,3 +1,9 @@
+# PicCalc — V88（2026-12-17）
+
+- 修带尾斜杠旧地址 404：剥尾斜杠后复查退役表，icc-profile 中英带斜杠版 301 到 colour-gamut-srgb（同类退役地址一并修）。
+
+---
+
 # PicCalc — V80（2026-12-09）
 
 - HTML 响应改 must-revalidate，避免旧缓存挡住互链/审核标记更新。
