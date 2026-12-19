@@ -1,3 +1,9 @@
+# PicCalc — V91（2026-12-19）
+
+- 修复 V90 正则误吞 head：5 页从 V89 原版恢复后以安全正则重做标题/描述，首页卡片重排保留，逐文件核对。
+
+---
+
 # PicCalc — V90（2026-12-19）
 
 - 按搜索量×CPC优化：QR code generator、image resizer、image compressor、image converter 标题改 Free+核心词，描述带核心词；首页工具卡按价值重排（QR/resize/compress/convert/icon 在前），锚文本改确切工具名；version.txt 升 V90。
