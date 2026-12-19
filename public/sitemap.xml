@@ -272,7 +272,7 @@
   </url>
   <url>
     <loc>https://piccalc.com/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-19</lastmod>
     
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -385,7 +385,7 @@
   </url>
   <url>
     <loc>https://piccalc.com/tools/compress</loc>
-    
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piccalc.com/tools/compress"/>
@@ -404,7 +404,7 @@
   </url>
   <url>
     <loc>https://piccalc.com/tools/convert</loc>
-    
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piccalc.com/tools/convert"/>
@@ -629,7 +629,7 @@
   </url>
   <url>
     <loc>https://piccalc.com/tools/qrcode</loc>
-    
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piccalc.com/tools/qrcode"/>
@@ -648,7 +648,7 @@
   </url>
   <url>
     <loc>https://piccalc.com/tools/resize</loc>
-    
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piccalc.com/tools/resize"/>

@@ -1,3 +1,9 @@
+# PicCalc — V90（2026-12-19）
+
+- 按搜索量×CPC优化：QR code generator、image resizer、image compressor、image converter 标题改 Free+核心词，描述带核心词；首页工具卡按价值重排（QR/resize/compress/convert/icon 在前），锚文本改确切工具名；version.txt 升 V90。
+
+---
+
 # PicCalc — V89（2026-12-19）
 
 - SEO 标题优化（免费工具审计）：英文长标题 18 页压缩至 60 字符内、Contact 短标题补长，og 同步；图 alt 全站本就齐全（审计误报为 JS 变量）。
