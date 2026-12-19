@@ -1,3 +1,5 @@
+# PicCalc — V92（2026-12-19）第二批长尾查量改标题：剩余 22 图片工具页按 seodata.dev 美国月量（jpg to pdf 20.1万、color palette generator 11万、image upscaler 4.95万、qr code reader 3.31万、image cropper 2.22万等）标题改 Free+核心词≤60、描述≤160带核心词，og同步；中文页/URL未动。
+
 # PicCalc — V91（2026-12-19）
 
 - 修复 V90 正则误吞 head：5 页从 V89 原版恢复后以安全正则重做标题/描述，首页卡片重排保留，逐文件核对。

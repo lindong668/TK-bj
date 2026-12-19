@@ -1,4 +1,4 @@
 PicCalc build identification
-BUILD_ID=V91-SEO-HEAD-FIX
+BUILD_ID=V92-SEO-LONGTAIL
 DATE=2026-12-19
 BRAND=PicCalc

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
@@ -328,7 +328,7 @@
   </url>
   <url>
     <loc>https://piccalc.com/tools/adjust</loc>
-    
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piccalc.com/tools/adjust"/>
@@ -347,7 +347,7 @@
   </url>
   <url>
     <loc>https://piccalc.com/tools/base64</loc>
-    
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piccalc.com/tools/base64"/>
@@ -366,7 +366,7 @@
   </url>
   <url>
     <loc>https://piccalc.com/tools/blur</loc>
-    
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piccalc.com/tools/blur"/>
@@ -423,7 +423,7 @@
   </url>
   <url>
     <loc>https://piccalc.com/tools/crop</loc>
-    
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piccalc.com/tools/crop"/>
@@ -442,7 +442,7 @@
   </url>
   <url>
     <loc>https://piccalc.com/tools/denoise</loc>
-    
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piccalc.com/tools/denoise"/>
@@ -461,7 +461,7 @@
   </url>
   <url>
     <loc>https://piccalc.com/tools/exif</loc>
-    
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piccalc.com/tools/exif"/>
@@ -480,7 +480,7 @@
   </url>
   <url>
     <loc>https://piccalc.com/tools/filter</loc>
-    
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piccalc.com/tools/filter"/>
@@ -498,7 +498,7 @@
   </url>
   <url>
     <loc>https://piccalc.com/tools/icon-maker</loc>
-    
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piccalc.com/tools/icon-maker"/>
@@ -516,7 +516,7 @@
   </url>
   <url>
     <loc>https://piccalc.com/tools/id-photo</loc>
-    
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piccalc.com/tools/id-photo"/>
@@ -535,7 +535,7 @@
   </url>
   <url>
     <loc>https://piccalc.com/tools/image-annotate</loc>
-    
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piccalc.com/tools/image-annotate"/>
@@ -554,7 +554,7 @@
   </url>
   <url>
     <loc>https://piccalc.com/tools/image-compare</loc>
-    
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piccalc.com/tools/image-compare"/>
@@ -573,7 +573,7 @@
   </url>
   <url>
     <loc>https://piccalc.com/tools/mosaic</loc>
-    
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piccalc.com/tools/mosaic"/>
@@ -592,7 +592,7 @@
   </url>
   <url>
     <loc>https://piccalc.com/tools/palette</loc>
-    
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piccalc.com/tools/palette"/>
@@ -610,7 +610,7 @@
   </url>
   <url>
     <loc>https://piccalc.com/tools/qr-reader</loc>
-    
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piccalc.com/tools/qr-reader"/>
@@ -666,7 +666,7 @@
   </url>
   <url>
     <loc>https://piccalc.com/tools/restore</loc>
-    
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piccalc.com/tools/restore"/>
@@ -685,7 +685,7 @@
   </url>
   <url>
     <loc>https://piccalc.com/tools/rounded</loc>
-    
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piccalc.com/tools/rounded"/>
@@ -704,7 +704,7 @@
   </url>
   <url>
     <loc>https://piccalc.com/tools/split</loc>
-    
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piccalc.com/tools/split"/>
@@ -723,7 +723,7 @@
   </url>
   <url>
     <loc>https://piccalc.com/tools/stitch</loc>
-    
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piccalc.com/tools/stitch"/>
@@ -741,7 +741,7 @@
   </url>
   <url>
     <loc>https://piccalc.com/tools/to-pdf</loc>
-    
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piccalc.com/tools/to-pdf"/>
@@ -759,7 +759,7 @@
   </url>
   <url>
     <loc>https://piccalc.com/tools/trim-edges</loc>
-    
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piccalc.com/tools/trim-edges"/>
@@ -778,7 +778,7 @@
   </url>
   <url>
     <loc>https://piccalc.com/tools/upscale</loc>
-    
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piccalc.com/tools/upscale"/>
@@ -797,7 +797,7 @@
   </url>
   <url>
     <loc>https://piccalc.com/tools/watermark</loc>
-    
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://piccalc.com/tools/watermark"/>
